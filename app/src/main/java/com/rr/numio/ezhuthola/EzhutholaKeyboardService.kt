@@ -47,6 +47,7 @@ import com.rr.numio.ezhuthola.engine.FancyText
 import com.rr.numio.ezhuthola.engine.MalayalamEngine
 import com.rr.numio.ezhuthola.engine.MalayalamRules
 import com.rr.numio.ezhuthola.engine.MalayalamSuggester
+import com.rr.numio.ezhuthola.engine.NextWords
 import com.rr.numio.ezhuthola.engine.Shortcuts
 import com.rr.numio.ezhuthola.engine.MissingWordFilter
 import com.rr.numio.ezhuthola.engine.Suggestions
@@ -134,6 +135,16 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
     /** English words you type (known ones move up) and ones the keyboard didn't know. */
     @Volatile private var enUsed: UserWords? = null
     @Volatile private var enMissing: UserWords? = null
+
+    /** Word pairs you typed ("I need"), for next-word suggestions. Only on this phone. */
+    @Volatile private var nextWords: NextWords? = null
+    private var nextWordOn = true
+
+    /** The word before the one being typed ("I" while typing "ne"), to rank completions. */
+    private var wordPrev: String? = null
+
+    /** The word the next-word chips are for, so they go away if the cursor moves. */
+    private var nextFor: String? = null
     private var ignoredMissing: Set<String> = emptySet()
 
     /** Incognito fields (private browser tabs and such) ask keyboards not to learn anything. */
@@ -234,7 +245,8 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
         if (key == KeyboardSettings.THEME || key == KeyboardSettings.PHOTO_DIM ||
             key == KeyboardSettings.KEY_HEIGHT || key == KeyboardSettings.EMOJI_ROW ||
             key == KeyboardSettings.NUMBER_ROW || key == KeyboardSettings.FONT_STYLES ||
-            key == KeyboardSettings.AUTO_CAPS || key == KeyboardSettings.ML_SHORTCUTS
+            key == KeyboardSettings.AUTO_CAPS || key == KeyboardSettings.ML_SHORTCUTS ||
+            key == KeyboardSettings.NEXT_WORD || key == KeyboardSettings.CLEAR_NEXT_WORDS
         ) {
             mainHandler.post { applySettings() }
         }
@@ -265,6 +277,9 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
             val en = readUserWords(LearnedWords.TAUGHT_FILE)
             val used = readUserWords(LearnedWords.USED_FILE)
             val missing = LearnedWords.read(this, LearnedWords.MISSING_FILE, LearnedWords.MISSING_MAX)
+            nextWords = File(filesDir, NEXT_WORDS_FILE).let { f ->
+                if (f.exists()) NextWords.fromTsv(f.readText()) else NextWords()
+            }
             mlUser = ml
             enUser = en
             enUsed = used
@@ -476,6 +491,10 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
         selStart = newSelStart
         selEnd = newSelEnd
         if (justCopied != null && newSelEnd > oldSelEnd) hideChipIfPasted()
+        // Next-word chips are for the word right before the cursor: moved away, they go.
+        if (nextFor != null && (newSelStart != newSelEnd ||
+                currentInputConnection?.getTextBeforeCursor(CONTEXT, 0)?.let(NextWords::lastWord) != nextFor)
+        ) clearNext()
         val cursorLeftTheWord = newSelStart != newSelEnd || candidatesStart < 0 || newSelEnd != candidatesEnd
         if (word.isNotEmpty() && cursorLeftTheWord) {
             val ic = currentInputConnection
@@ -623,6 +642,7 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
      */
     private fun toggleLanguage() {
         undo = null
+        clearNext()
         cutMalayalam = null
         afterCut = null
         mainHandler.removeCallbacks(showWordAtCursor)
@@ -656,6 +676,7 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
     private fun onKeyText(text: String) {
         undo = null
         forgetTapped()
+        clearNext()
         val style = FancyText.byId(fontStyle)
         when {
             // A font style is on: English letters and digits come out styled (𝐁𝐨𝐥𝐝), no suggestions.
@@ -668,7 +689,11 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
             !plainField && text.length == 1 && text[0].isAsciiLetter() -> {
                 if (word.isEmpty()) {
                     resumeWordBeforeCursor()
-                    if (word.isEmpty()) wordAfterCut = startsRightAfterCut()
+                    if (word.isEmpty()) {
+                        wordAfterCut = startsRightAfterCut()
+                        wordPrev = currentInputConnection?.getTextBeforeCursor(CONTEXT, 0)
+                            ?.let(NextWords::lastWord)
+                    }
                 }
                 word.append(text)
                 refreshWord()
@@ -683,6 +708,7 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
             text == " " -> {
                 commitWord()
                 commit(" ")
+                afterSpace()
             }
             // Anything else (punctuation, numbers, emoji): finish the word first.
             else -> {
@@ -701,6 +727,7 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
 
     private fun backspace() {
         forgetTapped()
+        clearNext()
         if (word.isNotEmpty()) {
             word.deleteCharAt(word.lastIndex)
             if (word.isEmpty()) {
@@ -855,6 +882,7 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
 
     private fun enter() {
         forgetTapped()
+        clearNext()
         commitWord()
         val ic = currentInputConnection ?: return
         val options = currentInputEditorInfo?.imeOptions ?: 0
@@ -890,12 +918,14 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
             undo = null
             return
         }
-        learn(chosen)
+        // A next-word chip: the pair is learned from the text after the space, nothing else to learn.
+        if (suggestions?.next != true) learn(chosen)
         ic.setComposingText(chosen, 1)
         ic.finishComposingText()
         resetWord()
         undo = null
         commit(" ")
+        afterSpace()
     }
 
     // ---- Composing ---------------------------------------------------------
@@ -913,7 +943,7 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
         } else {
             english?.suggest(typed) ?: loading
         }
-        suggestions = s
+        suggestions = if (malayalam) s else rankByPrevious(s, typed)
         // Malayalam shows the best spelling while typing; English shows exactly what was typed
         // (a correction is only swapped in when the word is finished).
         shown = if (malayalam) s.best else typed
@@ -999,6 +1029,15 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
         emojiRowOn = prefs.getBoolean(KeyboardSettings.EMOJI_ROW, false)
         numberRowOn = prefs.getBoolean(KeyboardSettings.NUMBER_ROW, false)
         autoCapsOn = prefs.getBoolean(KeyboardSettings.AUTO_CAPS, true)
+        nextWordOn = prefs.getBoolean(KeyboardSettings.NEXT_WORD, true)
+        // "Forget learned next words" in settings: drop them here too, then save the empty list.
+        val pairs = nextWords
+        if (pairs != null && prefs.getBoolean(KeyboardSettings.CLEAR_NEXT_WORDS, false)) {
+            pairs.clear()
+            prefs.edit().remove(KeyboardSettings.CLEAR_NEXT_WORDS).apply()
+            writeChangedWords()
+        }
+        if (!nextWordOn) clearNext()
         suggester?.shortcuts = readShortcuts()
         fontStylesOn = prefs.getBoolean(KeyboardSettings.FONT_STYLES, true)
         if (!fontStylesOn) fontStyle = null
@@ -1285,6 +1324,10 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
     }
 
     private fun writeChangedWords() {
+        nextWords?.takeIf { it.dirty }?.let { pairs ->
+            val text = pairs.toTsv()
+            fileWriter.execute { File(filesDir, NEXT_WORDS_FILE).writeText(text) }
+        }
         for ((words, name) in listOf(
             mlUser to ML_USER_FILE,
             enUser to LearnedWords.TAUGHT_FILE,
@@ -1303,6 +1346,51 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
         word.clear()
         shown = ""
         suggestions = null
+        wordPrev = null
+    }
+
+    // ---- Next word ---------------------------------------------------------
+
+    /**
+     * A word and a space were just typed: learn the pair ("I need ") and show what usually
+     * comes after the last word. Nothing is learned in incognito, password or plain fields.
+     */
+    private fun afterSpace() {
+        if (plainField || passwordField) return
+        val before = currentInputConnection?.getTextBeforeCursor(CONTEXT, 0) ?: return
+        val pairs = nextWords ?: return
+        if (!noLearning) NextWords.lastPair(before)?.let { (previous, next) -> pairs.learn(previous, next) }
+        if (!nextWordOn || fontStyle != null) return
+        val previous = NextWords.lastWord(before) ?: return
+        val words = pairs.predict(previous, NEXT_SHOWN, ::fitsMode)
+        if (words.isEmpty()) return
+        nextFor = previous
+        suggestions = Suggestions(typed = "", best = "", words = words, next = true)
+    }
+
+    /** English chips in English mode, Malayalam ones in Malayalam mode. */
+    private fun fitsMode(word: String) =
+        if (malayalam) word.any { it in '\u0D00'..'\u0D7F' } else word.all { it.code < 128 }
+
+    private fun clearNext() {
+        if (suggestions?.next == true) suggestions = null
+        nextFor = null
+    }
+
+    /**
+     * English: completions you usually type after the previous word come first
+     * ("I ne" → need before never). What space types doesn't change.
+     */
+    private fun rankByPrevious(s: Suggestions, typed: String): Suggestions {
+        val previous = wordPrev ?: return s
+        if (!nextWordOn || typed.isEmpty()) return s
+        val liked = nextWords?.predict(previous, 20) { w ->
+            w.all { it.code < 128 } && w.length > typed.length && w.startsWith(typed, ignoreCase = true)
+        }.orEmpty()
+        if (liked.isEmpty()) return s
+        val shaped = liked.map { if (typed[0].isUpperCase()) it.replaceFirstChar(Char::uppercaseChar) else it }
+        val rest = s.words.filter { w -> shaped.none { it.equals(w, ignoreCase = true) } }
+        return s.copy(words = (shaped + rest).take(maxOf(s.words.size, NEXT_SHOWN)))
     }
 
     private fun commit(text: String) {
@@ -1379,6 +1467,13 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
         /** The quick emoji row before you've used any emoji. */
         val DEFAULT_EMOJI = listOf("😂", "❤️", "🙏", "🥰", "🤣", "👍", "😭", "😍", "🔥", "😊", "🥲", "😁", "🤗", "😅", "💯", "🙌")
         const val ML_USER_FILE = LearnedWords.ML_FILE
+        const val NEXT_WORDS_FILE = "next_words.tsv"
+
+        /** How much text before the cursor is read to find the last words. */
+        private const val CONTEXT = 80
+
+        /** Next-word chips shown after a space. */
+        private const val NEXT_SHOWN = 3
 
         /** Labels of one-time-code boxes: OTP, one-time password, verification code, PIN… */
         private val CODE_FIELD = Regex(

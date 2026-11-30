@@ -85,6 +85,8 @@ fun KeyboardSettingsSections(refreshKey: Int = 0, onOpenWords: () -> Unit, onOpe
     var numberRow by remember { mutableStateOf(prefs.getBoolean(KeyboardSettings.NUMBER_ROW, false)) }
     var autoCaps by remember { mutableStateOf(prefs.getBoolean(KeyboardSettings.AUTO_CAPS, true)) }
     var fontStyles by remember { mutableStateOf(prefs.getBoolean(KeyboardSettings.FONT_STYLES, true)) }
+    var nextWord by remember { mutableStateOf(prefs.getBoolean(KeyboardSettings.NEXT_WORD, true)) }
+    var nextForgotten by remember { mutableStateOf(false) }
     var keyHeight by remember {
         mutableFloatStateOf(
             prefs.getFloat(KeyboardSettings.KEY_HEIGHT, 1f)
@@ -158,6 +160,26 @@ fun KeyboardSettingsSections(refreshKey: Int = 0, onOpenWords: () -> Unit, onOpe
         ToggleRow("Font styles", "𝐁𝐨𝐥𝐝, 𝓢𝓬𝓻𝓲𝓹𝓽 and more in the strip", fontStyles) {
             fontStyles = it; prefs.edit().putBoolean(KeyboardSettings.FONT_STYLES, it).apply()
         }
+        Divider()
+        ToggleRow("Next word", "After a space, the words you usually type next. Learned only on this phone", nextWord) {
+            nextWord = it; prefs.edit().putBoolean(KeyboardSettings.NEXT_WORD, it).apply()
+        }
+        Text(
+            if (nextForgotten) "Learned next words forgotten" else "Forget learned next words",
+            color = if (nextForgotten) TextDim else Accent,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier
+                .padding(bottom = 10.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .clickable(enabled = !nextForgotten) {
+                    // The keyboard clears its copy when it sees this, and saves the empty list.
+                    java.io.File(context.filesDir, "next_words.tsv").delete()
+                    prefs.edit().putBoolean(KeyboardSettings.CLEAR_NEXT_WORDS, true).apply()
+                    nextForgotten = true
+                }
+                .padding(vertical = 4.dp)
+        )
         Divider()
         // Keyboard height: 50%–125%. The keyboard follows the slider straight away
         // (try it in the box at the top of this screen).
