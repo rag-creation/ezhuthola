@@ -138,6 +138,9 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
 
     /** Word pairs you typed ("I need"), for next-word suggestions. Only on this phone. */
     @Volatile private var nextWords: NextWords? = null
+
+    /** English word pairs that ship with the app (from Tatoeba sentences): next words on day one. */
+    @Volatile private var starterPairs: NextWords? = null
     private var nextWordOn = true
 
     /** The word before the one being typed ("I" while typing "ne"), to rank completions. */
@@ -280,6 +283,9 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
             nextWords = File(filesDir, NEXT_WORDS_FILE).let { f ->
                 if (f.exists()) NextWords.fromTsv(f.readText()) else NextWords()
             }
+            starterPairs = runCatching {
+                NextWords.fromTsv(assets.open("en_pairs.tsv").bufferedReader().use { it.readText() }, Int.MAX_VALUE)
+            }.getOrNull()
             mlUser = ml
             enUser = en
             enUsed = used
@@ -1362,7 +1368,8 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
         if (!noLearning) NextWords.lastPair(before)?.let { (previous, next) -> pairs.learn(previous, next) }
         if (!nextWordOn || fontStyle != null) return
         val previous = NextWords.lastWord(before) ?: return
-        val words = pairs.predict(previous, NEXT_SHOWN, ::fitsMode)
+        val starter = if (malayalam) null else starterPairs
+        val words = NextWords.predict(pairs, starter, previous, NEXT_SHOWN, ::fitsMode)
         if (words.isEmpty()) return
         nextFor = previous
         suggestions = Suggestions(typed = "", best = "", words = words, next = true)
@@ -1384,9 +1391,9 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
     private fun rankByPrevious(s: Suggestions, typed: String): Suggestions {
         val previous = wordPrev ?: return s
         if (!nextWordOn || typed.isEmpty()) return s
-        val liked = nextWords?.predict(previous, 20) { w ->
+        val liked = NextWords.predict(nextWords, starterPairs, previous, 20) { w ->
             w.all { it.code < 128 } && w.length > typed.length && w.startsWith(typed, ignoreCase = true)
-        }.orEmpty()
+        }
         if (liked.isEmpty()) return s
         val shaped = liked.map { if (typed[0].isUpperCase()) it.replaceFirstChar(Char::uppercaseChar) else it }
         val rest = s.words.filter { w -> shaped.none { it.equals(w, ignoreCase = true) } }

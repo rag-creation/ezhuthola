@@ -182,6 +182,16 @@ class EnglishSuggesterTest {
         assertEquals("filch", withKnown.suggest("filch").best)
     }
 
+    @Test fun sureFixes() {
+        val en = EnglishSuggester.fromTsv(javaClass.getResource("/en_words.tsv")!!.readText().lineSequence())
+        assertEquals("I", en.suggest("i").best)
+        assertEquals("I'm", en.suggest("im").best)
+        assertEquals("don't", en.suggest("dont").best)
+        assertEquals("That's", en.suggest("Thats").best)
+        assertEquals("ill", en.suggest("ill").best) // a real word: left alone
+        assertEquals("its", en.suggest("its").best)
+    }
+
     @Test fun peoplesNamesAreNeverOffered() {
         val en = EnglishSuggester.fromTsv(
             javaClass.getResource("/en_words.tsv")!!.readText().lineSequence(),

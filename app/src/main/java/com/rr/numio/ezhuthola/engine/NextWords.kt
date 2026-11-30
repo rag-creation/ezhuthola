@@ -97,6 +97,28 @@ class NextWords(private val maxPairs: Int = MAX_PAIRS) {
             word.isNotEmpty() && word.length <= MAX_WORD && word.any { it.isLetter() } &&
                 word.none { it.isDigit() || it.isWhitespace() || it == '\t' }
 
+        /**
+         * Your own pairs first (whatever you type most), then the starter list fills the rest
+         * ("I " → need, want, am on day one, from Tatoeba sentences).
+         */
+        fun predict(
+            mine: NextWords?,
+            starter: NextWords?,
+            previous: String,
+            limit: Int,
+            accept: (String) -> Boolean = { true },
+        ): List<String> {
+            val out = ArrayList<String>(limit)
+            mine?.predict(previous, limit, accept)?.let(out::addAll)
+            if (out.size < limit && starter != null) {
+                for (w in starter.predict(previous, limit * 2, accept)) {
+                    if (out.size >= limit) break
+                    if (out.none { it.equals(w, ignoreCase = true) }) out += w
+                }
+            }
+            return out
+        }
+
         fun fromTsv(text: String, maxPairs: Int = MAX_PAIRS): NextWords {
             val words = NextWords(maxPairs)
             for (line in text.lineSequence()) {
