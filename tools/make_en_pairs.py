@@ -9,7 +9,9 @@ Rules, the same as the keyboard's own learning (NextWords.lastPair):
 - only two words right next to each other, nothing in between (no "Hi. I", no numbers);
 - names are left out (Tatoeba is full of Tom and Mary): a word that is mostly written with a
   capital inside a sentence is a name, and no pair with it is kept;
-- I, I'm, I'll… keep their capital, every other word is lowercase.
+- I, I'm, I'll… keep their capital, every other word is lowercase;
+- nothing a keyboard should offer by itself: sexual words, swear words (en_quiet_words.txt),
+  and "kill/hang/shoot" followed by myself, yourself, himself...
 
 Usage: python3 tools/make_en_pairs.py eng_sentences.tsv
 (eng_sentences.tsv from https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2,
@@ -23,6 +25,20 @@ from pathlib import Path
 PER_WORD = 6        # next words kept for each previous word
 MIN_COUNT = 3       # a pair seen fewer times is noise
 MAX_PAIRS = 60_000  # about 1 MB
+
+# Never offered by a keyboard on its own, whatever the sentences say.
+NEVER = {
+    "sex", "sexual", "sexy", "anal", "porn", "naked", "nude", "penis", "vagina", "dick", "cock",
+    "pussy", "boobs", "tits", "orgasm", "condom", "condoms", "rape", "raped", "rapist", "horny",
+    "masturbate", "erection", "fuck", "fucking", "fucked", "shit", "bitch", "bastard", "slut",
+    "whore", "nigger", "faggot", "retard", "cunt", "suicide",
+}
+HARM = {"kill", "kills", "killed", "killing", "hang", "hanged", "hanging", "shoot", "shot",
+        "drown", "drowned", "poison", "poisoned", "stab", "stabbed", "cut", "hurt", "harm"}
+SELF = {"myself", "yourself", "himself", "herself", "themselves", "ourselves", "yourselves", "oneself"}
+
+quiet_file = Path(__file__).resolve().parent.parent / "app/src/main/assets/en_quiet_words.txt"
+NEVER |= {l.strip().lower() for l in open(quiet_file, encoding="utf-8") if l.strip() and not l.startswith("#")}
 
 WORD = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?")
 # Chunks of a sentence with no punctuation inside: pairs never cross a comma or a full stop.
@@ -63,6 +79,8 @@ for s in sentences:
             continue  # a stray apostrophe or similar: skip the chunk
         for a, b in zip(words, words[1:]):
             if is_name(a) or is_name(b) or len(a) > 30 or len(b) > 30:
+                continue
+            if a in NEVER or b in NEVER or (a in HARM and b in SELF):
                 continue
             pairs[a][shape(b)] += 1
 
