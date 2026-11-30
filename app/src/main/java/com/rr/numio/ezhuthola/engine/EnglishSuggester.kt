@@ -123,7 +123,10 @@ class EnglishSuggester(
             ?: SURE_FIXES[lower]?.takeIf { lower !in userWords }?.let { matchCase(it, typed) } // i → I, im → I'm
             ?: display[lower]?.takeIf { lower !in userWords }?.let { matchCase(lower, typed) } // undone once: kept
             ?: typed
-        return Suggestions(typed = typed, best = best, words = chips)
+        // What space will type is always on the strip, highlighted: "i" shows I, "im" shows I'm.
+        // Otherwise only the small "i" chip shows, and tapping it keeps i small for good.
+        val words = if (best != typed && best !in chips) (listOf(best) + chips).take(maxShown) else chips
+        return Suggestions(typed = typed, best = best, words = words)
     }
 
     // ---- Typo correction ---------------------------------------------------
