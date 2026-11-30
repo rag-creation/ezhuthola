@@ -499,7 +499,7 @@ private fun KeyboardContent(
                 onSwitchToEnglish = onToggleLanguage,
                 onClose = { onFontStyle(null); stylesOpen = false }
             )
-        } else if (suggestions == null || suggestions.typed.isEmpty()) {
+        } else if (suggestions == null || (suggestions.typed.isEmpty() && !suggestions.next)) {
             // Not typing a word: show the clipboard button.
             IdleStrip(
                 onOpenSettings = onOpenSettings,
@@ -1429,7 +1429,15 @@ private fun SuggestionStrip(suggestions: Suggestions?, onPick: (String) -> Unit)
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        if (suggestions == null || suggestions.typed.isEmpty()) return@Row
+        if (suggestions == null) return@Row
+        // After a space: the words that usually come next. Tapping one types it.
+        if (suggestions.next) {
+            suggestions.words.forEach { word ->
+                Chip(text = word, textColor = KeyText) { onPick(word) }
+            }
+            return@Row
+        }
+        if (suggestions.typed.isEmpty()) return@Row
 
         // Yellow chip = what space will type (best Malayalam word, or the English as typed).
         val typedIsBest = suggestions.typed == suggestions.best

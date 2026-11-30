@@ -44,6 +44,8 @@ data class Suggestions(
     val best: String,
     /** Malayalam options, best first (includes [best]). */
     val words: List<String>,
+    /** Next-word predictions after a space ([typed] is empty): "I " → need, want. */
+    val next: Boolean = false,
 )
 
 /**
