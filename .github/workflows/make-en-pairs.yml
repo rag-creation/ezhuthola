@@ -1,0 +1,47 @@
+# Makes app/src/main/assets/en_pairs.tsv (English next-word pairs) from Tatoeba's English
+# sentences and commits it to the branch it was run on. Run it from the Actions tab on a
+# feature branch, never on main (main only changes through pull requests).
+name: Make English pairs
+
+on:
+  workflow_dispatch:
+  # Also runs when the tool changes on a feature branch.
+  push:
+    branches-ignore: [main]
+    paths:
+      - tools/make_en_pairs.py
+      - .github/workflows/make-en-pairs.yml
+
+permissions:
+  contents: write
+
+jobs:
+  pairs:
+    runs-on: ubuntu-latest
+    if: github.ref != 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Tatoeba English sentences (CC BY 2.0 FR)
+        run: |
+          curl -fsSL -o eng_sentences.tsv.bz2 \
+            https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2
+          bunzip2 eng_sentences.tsv.bz2
+          wc -l eng_sentences.tsv
+
+      - name: Count word pairs
+        run: |
+          python3 tools/make_en_pairs.py eng_sentences.tsv
+          cp app/src/main/assets/en_pairs.tsv app/src/test/resources/en_pairs.tsv
+          ls -l app/src/main/assets/en_pairs.tsv
+          for w in i need want going thank how; do echo "== $w"; grep -P "^$w\t" app/src/main/assets/en_pairs.tsv | head -6; done
+
+      - name: Commit to this branch
+        run: |
+          rm -f eng_sentences.tsv
+          git config user.name "rag-creation"
+          git config user.email "240880224+rag-creation@users.noreply.github.com"
+          git add app/src/main/assets/en_pairs.tsv app/src/test/resources/en_pairs.tsv
+          git diff --cached --quiet && { echo "No change"; exit 0; }
+          git commit -m "Update English next-word pairs from Tatoeba"
+          git push

@@ -406,6 +406,8 @@ fun AboutScreen(onBack: () -> Unit) {
                 "Word data" to "FrequencyWords by Hermit Dave (CC BY-SA 4.0), based on OpenSubtitles",
                 "English sounds" to "CMU Pronouncing Dictionary, Carnegie Mellon University (BSD)",
                 "Spelling list" to "ESDB/SCOWL by Kevin Atkinson (MIT-like licence)",
+                "Next words" to "Word-pair counts from Tatoeba's English sentences, tatoeba.org (CC BY 2.0 FR)",
+                "Name lists" to "US Census 1990 names and Moby names by Grady Ward (public domain)",
                 "Emoji names and keywords" to "Unicode CLDR and Unicode Emoji data © Unicode, Inc. (Unicode License v3)",
                 "Sticker fonts" to "Baloo Chettan 2 by Ek Type; Manjari, Gayathri and Chilanka by Swathanthra Malayalam Computing (SIL Open Font License 1.1)",
                 "Built with" to "AndroidX and Jetpack Compose (Apache 2.0)",

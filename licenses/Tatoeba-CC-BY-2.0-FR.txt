@@ -1,0 +1,13 @@
+en_pairs.tsv (English next-word pairs) is made from the English sentences of Tatoeba
+(https://tatoeba.org), downloaded from https://tatoeba.org/en/downloads.
+
+Tatoeba's sentences are released under the Creative Commons Attribution 2.0 France
+license (CC BY 2.0 FR): https://creativecommons.org/licenses/by/2.0/fr/
+Some of them are also available under CC0 1.0, and many English sentences come from the
+Tanaka Corpus, which is in the public domain.
+
+Changes: Ezhuthola does not include the sentences. tools/make_en_pairs.py only counts which
+word comes right after which (for example "need" then "to"), leaves out names, and keeps the
+most common pairs with their counts.
+
+Thanks to the Tatoeba project and its contributors.

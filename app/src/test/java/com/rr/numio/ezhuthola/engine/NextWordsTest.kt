@@ -92,4 +92,18 @@ class NextWordsTest {
         n.learn("", "x")
         assertEquals(0, n.pairCount)
     }
+
+    @Test fun starterListFillsIn() {
+        val starter = NextWords.fromTsv(javaClass.getResource("/en_pairs.tsv")!!.readText(), Int.MAX_VALUE)
+        assertEquals("to", NextWords.predict(null, starter, "need", 3).first())
+        assertEquals("you", NextWords.predict(null, starter, "thank", 3).first())
+        // Your own pairs come first.
+        val mine = NextWords().apply { repeat(2) { learn("need", "bro") } }
+        assertEquals(listOf("bro", "to"), NextWords.predict(mine, starter, "need", 2))
+        // Nothing harmful or explicit is offered.
+        for (w in listOf("kill", "killed", "hang")) {
+            assertTrue(NextWords.predict(null, starter, w, 10).none { it.endsWith("self") || it.endsWith("selves") })
+        }
+        assertTrue(NextWords.predict(null, starter, "oral", 10).none { it == "sex" })
+    }
 }

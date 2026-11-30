@@ -120,6 +120,7 @@ class EnglishSuggester(
 
         // A name typed in small letters gets its own spelling: "bbc" → BBC, "github" → GitHub.
         val best = auto?.let { matchCase(it.word, typed) }
+            ?: SURE_FIXES[lower]?.takeIf { lower !in userWords }?.let { matchCase(it, typed) } // i → I, im → I'm
             ?: display[lower]?.takeIf { lower !in userWords }?.let { matchCase(lower, typed) } // undone once: kept
             ?: typed
         return Suggestions(typed = typed, best = best, words = chips)
@@ -234,6 +235,21 @@ class EnglishSuggester(
     companion object {
         /** Words this common are always left as typed. */
         private const val COMMON = 20_000
+
+        /**
+         * Always meant the same way, though the subtitle list has them as words: "i" is I,
+         * "im" is I'm, "dont" is don't. Space fixes them (backspace undoes it, and then it's kept).
+         * Left out on purpose: ill, id, its, cant, wont, were, well, lets, hell, shell, wed, hed.
+         */
+        private val SURE_FIXES = mapOf(
+            "i" to "i", "im" to "i'm", "ive" to "i've",
+            "dont" to "don't", "doesnt" to "doesn't", "didnt" to "didn't", "isnt" to "isn't",
+            "wasnt" to "wasn't", "arent" to "aren't", "werent" to "weren't", "havent" to "haven't",
+            "hasnt" to "hasn't", "hadnt" to "hadn't", "couldnt" to "couldn't", "wouldnt" to "wouldn't",
+            "shouldnt" to "shouldn't", "thats" to "that's", "whats" to "what's", "theres" to "there's",
+            "youre" to "you're", "theyre" to "they're", "youve" to "you've", "theyve" to "they've",
+            "shes" to "she's", "hes" to "he's", "wheres" to "where's", "whos" to "who's",
+        )
 
         /** Spelling-list words are offered as completions from this many typed letters. */
         private const val KNOWN_PREFIX = 4
