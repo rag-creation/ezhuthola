@@ -188,6 +188,8 @@ class EnglishSuggesterTest {
         assertEquals("I'm", en.suggest("im").best)
         assertEquals("don't", en.suggest("dont").best)
         assertEquals("That's", en.suggest("Thats").best)
+        assertEquals("I", en.suggest("i").words.first()) // shown on the strip, not only the small i
+        assertEquals("I'm", en.suggest("im").words.first())
         assertEquals("ill", en.suggest("ill").best) // a real word: left alone
         assertEquals("its", en.suggest("its").best)
     }

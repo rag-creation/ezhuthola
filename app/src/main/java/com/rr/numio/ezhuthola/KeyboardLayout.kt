@@ -1420,6 +1420,10 @@ private val StripHeight = 52.dp
  */
 @Composable
 private fun SuggestionStrip(suggestions: Suggestions?, onPick: (String) -> Unit) {
+    if (suggestions != null && suggestions.next) {
+        NextWordStrip(suggestions.words, onPick)
+        return
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1429,15 +1433,7 @@ private fun SuggestionStrip(suggestions: Suggestions?, onPick: (String) -> Unit)
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        if (suggestions == null) return@Row
-        // After a space: the words that usually come next. Tapping one types it.
-        if (suggestions.next) {
-            suggestions.words.forEach { word ->
-                Chip(text = word, textColor = KeyText) { onPick(word) }
-            }
-            return@Row
-        }
-        if (suggestions.typed.isEmpty()) return@Row
+        if (suggestions == null || suggestions.typed.isEmpty()) return@Row
 
         // Yellow chip = what space will type (best Malayalam word, or the English as typed).
         val typedIsBest = suggestions.typed == suggestions.best
@@ -1456,6 +1452,36 @@ private fun SuggestionStrip(suggestions: Suggestions?, onPick: (String) -> Unit)
                 background = if (isBest) Accent.copy(alpha = 0.18f) else Color.Transparent,
                 bold = isBest
             ) { onPick(word) }
+        }
+    }
+}
+
+/**
+ * After a space: the words that usually come next, in three equal slots across the strip,
+ * the most likely one in the middle (where your thumb is): [2nd] [1st] [3rd].
+ */
+@Composable
+private fun NextWordStrip(words: List<String>, onPick: (String) -> Unit) {
+    val slots = when (words.size) {
+        0 -> emptyList()
+        1 -> listOf(null, words[0], null)
+        2 -> listOf(words[1], words[0], null)
+        else -> listOf(words[1], words[0], words[2])
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(StripHeight)
+            .padding(horizontal = 6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        slots.forEachIndexed { i, word ->
+            if (i > 0) Box(Modifier.width(1.dp).height(20.dp).background(HintText.copy(alpha = 0.3f)))
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                if (word != null) {
+                    Chip(text = word, textColor = KeyText, bold = i == 1) { onPick(word) }
+                }
+            }
         }
     }
 }
