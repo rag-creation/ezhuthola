@@ -42,16 +42,20 @@ Ezhuthola is different:
 - ✅ Word suggestions ranked by how often Malayalam words are actually used
 - ✅ Word forms with endings: `keralathil` → കേരളത്തിൽ, built from a real base word + ending
 - ✅ Learns your words: the suggestions you pick come first next time
+- ✅ Only real words in the strip: no made-up spellings once a real word is found
 - ✅ English words are written the Malayali way: `four` → ഫോർ, `station` → സ്റ്റേഷൻ, `media` → മീഡിയ
 
 ### 🔤 English
 - ✅ Word suggestions and completion
 - ✅ Autocorrect (`setteng` → setting) — press backspace to undo it
-- ✅ Knows chat words like bro, tbh, ngl and lmao
+- ✅ Knows chat words like bro, tbh, ngl, rizz and delulu
+- ✅ A big spelling list for the words chats miss: `backsp` → backspace, `screensh` → screenshot
+- ✅ Fixes the sure ones on space: `i` → I, `im` → I'm, `dont` → don't
 - ✅ Leaves your Manglish alone (poda, adipoli…)
-- ✅ Learns as you type; a **Missing words** list in settings shows what it learned
+- ✅ Learns as you type: a new word typed 3 times is learned by itself; a **Missing words** list in settings shows the rest
 
 ### 🧰 Everything else
+- ✅ **Next word**: after a space, the words you usually type next (`I` → want, don't, think). Learned from your own typing, on your phone, in English and Malayalam
 - ✅ One tap to switch: the yellow **ola** key changes between Malayalam and English
 - ✅ Emoji panel (hold the comma key) with **emoji search in English, Manglish and Malayalam** — try `love`, `chiri` or `ചിരി`
 - ✅ 🎤 Voice typing key: hands over to the voice typing app you already have (Ezhuthola itself never uses the microphone)
@@ -91,7 +95,7 @@ Requires Android 8.0 (Oreo) or newer.
 ## 🔒 Privacy
 
 Ezhuthola asks for **no Android permissions**. It cannot reach the internet, so it cannot send anything anywhere.
-Learned words, clipboard clips (pinned ones, and the last 20 copied) and settings are stored only on your phone, inside the app.
+Learned words, next-word pairs, clipboard clips (pinned ones, and the last 20 copied) and settings are stored only on your phone, inside the app, and are left out of cloud backup.
 Uninstalling Ezhuthola removes all of it.
 
 ## 🛠️ Built with

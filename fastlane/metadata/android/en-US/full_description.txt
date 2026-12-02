@@ -9,6 +9,7 @@
 <li>Word suggestions ranked by how often Malayalam words are really used</li>
 <li>Word forms with endings: keralathil → കേരളത്തിൽ</li>
 <li>Learns your words: the spellings you pick come first next time</li>
+<li>Only real words in the strip, no made-up spellings</li>
 <li>English words in Malayalam mode are written the Malayali way: four → ഫോർ, station → സ്റ്റേഷൻ</li>
 </ul>
 
@@ -16,8 +17,10 @@
 <ul>
 <li>Word suggestions and completion</li>
 <li>Autocorrect, with backspace to undo it</li>
-<li>Knows chat words like bro, tbh and ngl, and leaves your Manglish alone</li>
-<li>A Missing words list in settings shows words it doesn't know yet, so you can add them</li>
+<li>Knows chat words like bro, tbh, ngl and rizz, and leaves your Manglish alone</li>
+<li>A big spelling list for the words chats miss: backspace, screenshot</li>
+<li>Fixes the sure ones on space: i → I, im → I'm, dont → don't</li>
+<li>A new word typed 3 times is learned by itself; a Missing words list in settings shows the rest</li>
 </ul>
 
 <p><b>Stickers</b></p>
@@ -30,6 +33,7 @@
 
 <p><b>Everything else</b></p>
 <ul>
+<li>Next word: after a space, the words you usually type next. Learned from your own typing, only on your phone</li>
 <li>One tap on the yellow ola key switches between Malayalam and English</li>
 <li>Emoji search in English, Manglish and Malayalam: love, chiri, sneham, ചിരി</li>
 <li>Clipboard history: tap to paste, hold to pin. Passwords and OTPs are never saved</li>
@@ -37,6 +41,6 @@
 <li>Number hints on the top row, ₹ on both symbol pages</li>
 </ul>
 
-<p>Word data: FrequencyWords by Hermit Dave (CC BY-SA 4.0), based on OpenSubtitles. Emoji names and keywords: Unicode CLDR and Unicode Emoji data (Unicode License v3). English pronunciations: CMU Pronouncing Dictionary (BSD). Sticker fonts: Baloo Chettan 2, Manjari, Gayathri and Chilanka (SIL Open Font License).</p>
+<p>Word data: FrequencyWords by Hermit Dave (CC BY-SA 4.0), based on OpenSubtitles. Emoji names and keywords: Unicode CLDR and Unicode Emoji data (Unicode License v3). English pronunciations: CMU Pronouncing Dictionary (BSD). Spelling list: ESDB/SCOWL by Kevin Atkinson (MIT-like). Next-word pairs: counted from Tatoeba English sentences (CC BY 2.0 FR). Name lists: US Census 1990 and Moby names (public domain). Sticker fonts: Baloo Chettan 2, Manjari, Gayathri and Chilanka (SIL Open Font License).</p>
 
 <p>Part of Numio, small honest apps made by a Keralite: https://getnumio.org</p>
