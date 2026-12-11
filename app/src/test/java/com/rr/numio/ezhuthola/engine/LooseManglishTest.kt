@@ -206,6 +206,13 @@ class LooseManglishTest {
         assertTrue(strip("richi").none { it.startsWith("രു") })   // only ഋ words, not രുചി
     }
 
+    @Test fun commonNames() {
+        assertEquals("റഷീദ്", best("rasheed"))
+        assertTrue("രസീത്" in strip("rasheed"))   // the receipt word is still there
+        assertTrue("നൗഷാദ്" in strip("noushad"))
+        assertTrue("ഷമീർ" in strip("shameer"))
+    }
+
     @Test fun zhStaysZh() {
         assertEquals("അപ്പോഴും", best("appozhum"))
         assertEquals("വീഴും", best("veezhum"))
