@@ -194,6 +194,12 @@ class LooseManglishTest {
         assertTrue(strip("mrugam").none { it.startsWith("ം") })
     }
 
+    @Test fun ruAtTheStartCanBeRu() {
+        assertTrue("ഋഷി" in strip("rushi"))
+        assertTrue("ഋണം" in strip("runam"))
+        assertTrue("ഋതു" in strip("ruthu"))
+    }
+
     @Test fun zhStaysZh() {
         assertEquals("അപ്പോഴും", best("appozhum"))
         assertEquals("വീഴും", best("veezhum"))
