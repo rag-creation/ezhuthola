@@ -371,6 +371,7 @@ class MalayalamSuggester(
             put('ഖ', "ക"); put('ഘ', "ഗ"); put('ഛ', "ച"); put('ഝ', "ജ")   // kh/k, gh/g, chh/ch, jh/j
             put('ഠ', "ത"); put('ഢ', "ദ"); put('ഥ', "ത"); put('ധ', "ദ")   // aspirates (ട→ത, ഡ→ദ below)
             put('ഃ', "")                                                  // dukham → ദുഃഖം
+            put('ഋ', "രു")                                                // rushi → ഋഷി, runam → ഋണം
             put('ഫ', "പ"); put('ഭ', "ബ")
             put('ട', "ത")                                                 // t: ട or ത
             put('ഡ', "ദ")                                                 // d: ദ or ഡ

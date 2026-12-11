@@ -206,6 +206,15 @@ private val Alternates: Map<String, List<String>> = mapOf(
     "m" to listOf("?", "¿")                  // Spanish: ¿
 )
 
+/**
+ * In Malayalam mode, some keys hold Malayalam letters that Manglish can't type on their own.
+ * "ru" already types the sign ൃ after a consonant (hrudayam → ഹൃദയം), but the vowel ഋ itself
+ * (and its rare long form ൠ) had no way in. Hold r for them; the number stays first.
+ */
+private val MalayalamAlternates: Map<String, List<String>> = mapOf(
+    "r" to listOf("4", "ഋ", "ൠ"),
+)
+
 /** Hold the period key for more punctuation. */
 private val PeriodAlternates = listOf("?", "!", "'", "\"", ":", ";", "-", "…", "¿", "¡")
 
@@ -403,9 +412,10 @@ private fun KeyboardContent(
         else -> symbolRows
     }
 
-    // Hold a letter: accents and symbols (letters page only).
+    // Hold a letter: accents and symbols (letters page only); Malayalam letters in Malayalam mode.
     fun alternates(key: String): List<String>? =
-        if (decor) DecorAlternates[key] else if (symbols) null else Alternates[key]?.map { if (shift != Shift.OFF) it.shifted() else it }
+        if (decor) DecorAlternates[key] else if (symbols) null
+        else (if (malayalam) MalayalamAlternates[key] ?: Alternates[key] else Alternates[key])?.map { if (shift != Shift.OFF) it.shifted() else it }
     fun typeAlternate(text: String) {
         onText(text)
         if (shift == Shift.ONCE) shift = Shift.OFF
