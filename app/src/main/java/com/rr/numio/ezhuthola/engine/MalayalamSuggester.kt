@@ -255,6 +255,13 @@ class MalayalamSuggester(
         engineWords.asSequence().map(::looseKey).distinct().forEach { key ->
             looseIndex[key]?.let(pool::addAll)
             personal[key]?.let(pool::addAll)
+            // ഋ is typed "ri" as often as "ru" (rishi → ഋഷി). ഋ folds to രു, so try that too,
+            // but take only the ഋ words: richi must not start offering രുചി.
+            if (key.startsWith(RI)) {
+                val ruKey = RU + key.substring(RI.length)
+                looseIndex[ruKey]?.filter { it.startsWith('ഋ') }?.let(pool::addAll)
+                personal[ruKey]?.filter { it.startsWith('ഋ') }?.let(pool::addAll)
+            }
         }
         return pool
     }
@@ -409,6 +416,10 @@ class MalayalamSuggester(
 
         /** Manglish "tt" inside a word is often റ്റ: mattoru → മറ്റൊരു. Not at the end ("but" ≠ ബൂത്ത്). */
         private val rtta = Regex("റ്റ(?!്$)")
+
+        /** Loose spellings of രി and രു (റ folds to ര), for "rishi" → ഋഷി. */
+        private const val RI = "രി"
+        private const val RU = "രു"
 
         /** Words shorter than this are too easy to "fix" into something else. */
         private const val RESCUE_MIN_LENGTH = 5
