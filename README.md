@@ -60,6 +60,7 @@ Ezhuthola is different:
 - ✅ Emoji panel (hold the comma key) with **emoji search in English, Manglish and Malayalam** — try `love`, `chiri` or `ചിരി`
 - ✅ 🎤 Voice typing key: hands over to the voice typing app you already have (Ezhuthola itself never uses the microphone)
 - ✅ Clipboard history: tap to paste, hold to pin or delete. Passwords and OTPs are never saved
+- ✅ **Clean copied links**: tracking like `?si=`, `utm_source` and `fbclid` is taken out of links you paste with Ezhuthola, using the ClearURLs rules
 - ✅ **Stickers**: make your own from a photo (trace, magic wand, eraser, shapes) or Malayalam text, add your own pictures or `.wastickers` packs, and send them as real WhatsApp stickers. All offline
 - ✅ Two symbol pages, with ₹ on both
 - ✅ Number hints on the top row
@@ -114,6 +115,7 @@ Full details are in [CREDITS.md](CREDITS.md); full licence texts are in the [lic
 | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (from [OpenSubtitles](https://www.opensubtitles.org/), 2018) | Hermit Dave | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Malayalam and English word frequencies: `ml_words.tsv`, `en_words.tsv` (adapted, so also CC BY-SA 4.0) |
 | [US Census 1990 names](https://github.com/en-wl/wordlist/tree/v1/other), [Moby names](https://github.com/en-wl/wordlist/tree/v1/other) | US Census Bureau, Grady Ward | Public domain | Used by `tools/make_en_names.py` to spot people's names in the subtitle list, so they are never suggested: `en_names.txt` |
 | [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) | Carnegie Mellon University | [BSD 2-clause](licenses/CMUdict-BSD.txt) | How English words sound, so English typed in Malayalam mode is spelled the Malayali way (four → ഫോർ): `en_ml_words.tsv` |
+| [ClearURLs Rules](https://github.com/ClearURLs/Rules) | Kevin Roebert and the ClearURLs contributors | [LGPL-3.0](licenses/ClearURLs-Rules-LGPL-3.0.txt) | Clean copied links: which parts of a link are tracking (`?si=`, `utm_`, `fbclid`…): `clearurls_rules.txt`, converted by `tools/make_clearurls.py` (referral-marketing rules left out, as in ClearURLs' defaults) |
 | [Tatoeba](https://tatoeba.org) English sentences | Tatoeba contributors | [CC BY 2.0 FR](licenses/Tatoeba-CC-BY-2.0-FR.txt) | Next-word suggestions on day one: only the counts of which word follows which, no sentences: `en_pairs.tsv`, made by `tools/make_en_pairs.py` |
 | [ESDB / SCOWL](https://github.com/en-wl/wordlist) (size 60, American and British) | Kevin Atkinson | [ESDB licence](licenses/ESDB-SCOWL.txt) (MIT-like) | Spelling list: real English words the subtitles miss (backspace, screenshot) are left alone, not "corrected", and offered after the main list: `en_known_words.txt` |
 | [Unicode CLDR](https://github.com/unicode-org/cldr-json) annotations (CLDR 48, English and Malayalam) | Unicode, Inc. | [Unicode License v3](licenses/Unicode-License-v3.txt) | Emoji names and search keywords |

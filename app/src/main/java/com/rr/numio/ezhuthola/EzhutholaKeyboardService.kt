@@ -40,6 +40,7 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.rr.numio.ezhuthola.engine.Clip
 import com.rr.numio.ezhuthola.engine.ClipboardHistory
+import com.rr.numio.ezhuthola.engine.LinkCleaner
 import com.rr.numio.ezhuthola.engine.EmojiSearch
 import com.rr.numio.ezhuthola.engine.EnglishInMalayalam
 import com.rr.numio.ezhuthola.engine.EnglishSuggester
@@ -161,6 +162,9 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
     private val clipListener = ClipboardManager.OnPrimaryClipChangedListener { onCopied() }
     private val mainHandler = Handler(Looper.getMainLooper())
     private var history = ClipboardHistory()
+
+    /** Takes tracking out of copied links (ClearURLs rules), so the chip and history paste clean ones. */
+    @Volatile private var linkCleaner: LinkCleaner? = null
     /** The last clipboard text we looked at, so a clip you deleted isn't added again. */
     private var lastClipText: String? = null
 
@@ -280,6 +284,12 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
             val en = readUserWords(LearnedWords.TAUGHT_FILE)
             val used = readUserWords(LearnedWords.USED_FILE)
             val missing = LearnedWords.read(this, LearnedWords.MISSING_FILE, LearnedWords.MISSING_MAX)
+            linkCleaner = runCatching {
+                // ClearURLs' rules, then Ezhuthola's own (Instagram's ever-changing tracking fields).
+                val clearUrls = assets.open("clearurls_rules.txt").bufferedReader().use { it.readLines() }
+                val ours = assets.open("ezhuthola_link_rules.txt").bufferedReader().use { it.readLines() }
+                LinkCleaner.fromRules((clearUrls + ours).asSequence())
+            }.getOrNull()
             nextWords = File(filesDir, NEXT_WORDS_FILE).let { f ->
                 if (f.exists()) NextWords.fromTsv(f.readText()) else NextWords()
             }
@@ -1221,7 +1231,23 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
         } catch (e: Exception) { "" }
         // Most SMS apps don't mark a copied code as sensitive, so a short run of digits counts as an OTP.
         if (looksLikeOtp(text)) return null
-        return text.ifEmpty { null }
+        if (text.isEmpty()) return null
+        // "Clean copied links": youtu.be/abc?si=… becomes youtu.be/abc in the chip and history.
+        val cleaner = linkCleaner
+        if (cleaner == null || !prefs.getBoolean(KeyboardSettings.CLEAN_LINKS, true)) return text
+        val clean = runCatching { cleaner.cleanText(text) }.getOrDefault(text)
+        if (clean != text && prefs.getBoolean(KeyboardSettings.CLEAN_CLIPBOARD, true)) putCleanOnClipboard(clean)
+        return clean
+    }
+
+    /**
+     * "Also clean the phone's clipboard": the clean link replaces the copied one, so the phone's
+     * own long-press Paste gives it too. Only when something was taken out; passwords and OTPs
+     * never get here. Copying it fires our listener again, but by then the link is clean, so
+     * nothing changes and it stops there.
+     */
+    private fun putCleanOnClipboard(clean: String) {
+        runCatching { clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Link", clean)) }
     }
 
     /** 4 to 8 digits, maybe split by a space or dash: "482913", "482 913", "4829-13". */

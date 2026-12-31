@@ -406,6 +406,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 "Word data" to "FrequencyWords by Hermit Dave (CC BY-SA 4.0), based on OpenSubtitles",
                 "English sounds" to "CMU Pronouncing Dictionary, Carnegie Mellon University (BSD)",
                 "Spelling list" to "ESDB/SCOWL by Kevin Atkinson (MIT-like licence)",
+                "Clean links" to "ClearURLs rules by Kevin Roebert and contributors (LGPL-3.0)",
                 "Next words" to "Word-pair counts from Tatoeba's English sentences, tatoeba.org (CC BY 2.0 FR)",
                 "Name lists" to "US Census 1990 names and Moby names by Grady Ward (public domain)",
                 "Emoji names and keywords" to "Unicode CLDR and Unicode Emoji data © Unicode, Inc. (Unicode License v3)",

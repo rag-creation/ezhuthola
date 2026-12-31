@@ -1,0 +1,1079 @@
+# ClearURLs rules (LGPL-3.0), by Kevin Roebert and the ClearURLs contributors:
+# https://github.com/ClearURLs/Rules. Converted by tools/make_clearurls.py; see licenses/.
+P	amazon	^https?:\/\/(?:[a-z0-9-]+\.)*?amazon(?:\.[a-z]{2,}){1,}
+R	p[fd]_rd_[a-z]*
+R	qid
+R	srs?
+R	__mk_[a-z]{1,3}_[a-z]{1,3}
+R	spIA
+R	ms3_c
+R	[a-z%0-9]*ie
+R	refRID
+R	colii?d
+R	[^a-z%0-9]adId
+R	qualifier
+R	_encoding
+R	smid
+R	field-lbr_brands_browse-bin
+R	ref_?
+R	th
+R	sprefix
+R	crid
+R	keywords
+R	cv_ct_[a-z]+
+R	linkCode
+R	creativeASIN
+R	ascsubtag
+R	aaxitk
+R	hsa_cr_id
+R	sb-ci-[a-z]+
+R	rnid
+R	dchild
+R	camp
+R	creative
+R	content-id
+R	dib
+R	dib_tag
+R	social_share
+R	starsLeft
+R	skipTwisterOG
+W	\/ref=[^/?]*
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?amazon(?:\.[a-z]{2,}){1,}\/gp\/.*?(?:redirector.html|cart\/ajax-update.html|video\/api\/)
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?amazon(?:\.[a-z]{2,}){1,}\/(?:hz\/reviews-render\/ajax\/|message-us\?|s\?)
+P	msn	^https?:\/\/(?:[a-z0-9-]+\.)*?msn\.com
+R	cvid
+R	ocid
+P	amazon search	^https?:\/\/(?:[a-z0-9-]+\.)*?amazon(?:\.[a-z]{2,}){1,}\/s\?
+R	p[fd]_rd_[a-z]*
+R	qid
+R	srs?
+R	__mk_[a-z]{1,3}_[a-z]{1,3}
+R	spIA
+R	ms3_c
+R	[a-z%0-9]*ie
+R	refRID
+R	colii?d
+R	[^a-z%0-9]adId
+R	qualifier
+R	_encoding
+R	smid
+R	field-lbr_brands_browse-bin
+R	ref_?
+R	th
+R	sprefix
+R	crid
+R	cv_ct_[a-z]+
+R	linkCode
+R	creativeASIN
+R	ascsubtag
+R	aaxitk
+R	hsa_cr_id
+R	sb-ci-[a-z]+
+R	rnid
+R	dchild
+R	camp
+R	creative
+W	\/ref=[^/?]*
+P	google	^https?:\/\/(?:[a-z0-9-]+\.)*?google(?:\.[a-z]{2,}){1,}
+R	ved
+R	bi[a-z]*
+R	gfe_[a-z]*
+R	ei
+R	source
+R	gs_[a-z]*
+R	site
+R	oq
+R	esrc
+R	uact
+R	cd
+R	cad
+R	gws_[a-z]*
+R	atyp
+R	vet
+R	_u
+R	je
+R	dcr
+R	ie
+R	sei
+R	dpr
+R	btn[a-z]*
+R	usg
+R	cd
+R	cad
+R	uact
+R	aqs
+R	sourceid
+R	sxsrf
+R	rlz
+R	i-would-rather-use-firefox
+R	pcampaignid
+R	sca_(?:esv|upv)
+R	iflsig
+R	fbs
+R	ictx
+R	cshid
+E	^https?:\/\/mail\.google\.com\/mail\/u\/
+E	^https?:\/\/accounts\.google\.com\/o\/oauth2\/
+E	^https?:\/\/accounts\.google\.com\/signin\/oauth\/
+E	^https?:\/\/(?:docs|accounts)\.google(?:\.[a-z]{2,}){1,}
+E	^https?:\/\/([a-z0-9-\.])*(chat|drive)\.google\.com\/videoplayback
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?google(?:\.[a-z]{2,}){1,}(?:\/upload)?\/drive\/
+E	^https?:\/\/news\.google\.com.*\?hl=.
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?google(?:\.[a-z]{2,}){1,}\/s\?tbm=map.*?gs_[a-z]*=.
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?google(?:\.[a-z]{2,}){1,}\/(?:complete\/search|setprefs|searchbyimage)
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?google(?:\.[a-z]{2,}){1,}\/(?:appsactivity|aclk\?)
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?google(?:\.[a-z]{2,}){1,}\/safe[-]?browsing\/([^&]+)
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?google(?:\.[a-z]{2,}){1,}\/async\/.*
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?google(?:\.[a-z]{2,}){1,}\/url\?.*?(?:url|q)=(https?[^&]+)
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?google(?:\.[a-z]{2,}){1,}\/.*?adurl=([^&]+)
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?google(?:\.[a-z]{2,}){1,}\/amp\/s\/([^&]+)
+P	doubleclick	^https?:\/\/(?:[a-z0-9-]+\.)*?doubleclick(?:\.[a-z]{2,}){1,}
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?doubleclick(?:\.[a-z]{2,}){1,}\/.*?tag_for_child_directed_treatment=;%3F([^&]*)
+P	googleadservices	^https?:\/\/(?:[a-z0-9-]+\.)*?googleadservices\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?googleadservices\.com\/.*?adurl=([^&]*)
+P	globalRules	.*
+R	(?:%3F)?utm(?:_[a-z_]*)?
+R	(?:%3F)?mtm(?:_[a-z_]*)?
+R	(?:%3F)?ga_[a-z_]+
+R	(?:%3F)?yclid
+R	(?:%3F)?_openstat
+R	(?:%3F)?fb_action_(?:types|ids)
+R	(?:%3F)?fb_(?:source|ref)
+R	(?:%3F)?fbclid
+R	(?:%3F)?action_(?:object|type|ref)_map
+R	(?:%3F)?gs_l
+R	(?:%3F)?mkt_tok
+R	(?:%3F)?hmb_(?:campaign|medium|source)
+R	(?:%3F)?gclid
+R	(?:%3F)?srsltid
+R	(?:%3F)?otm_[a-z_]*
+R	(?:%3F)?cmpid
+R	(?:%3F)?os_ehash
+R	(?:%3F)?_ga
+R	(?:%3F)?_gl
+R	(?:%3F)?__twitter_impression
+R	(?:%3F)?wt_?z?mc
+R	(?:%3F)?wtrid
+R	(?:%3F)?[a-z]?mc
+R	(?:%3F)?dclid
+R	Echobox
+R	(?:%3F)?spm
+R	(?:%3F)?vn(?:_[a-z]*)+
+R	(?:%3F)?tracking_source
+R	(?:%3F)?ceneo_spo
+R	(?:%3F)?itm_(?:campaign|medium|source)
+R	(?:%3F)?__hsfp
+R	(?:%3F)?__hssc
+R	(?:%3F)?__hstc
+R	(?:%3F)?_hsenc
+R	(?:%3F)?__s
+R	(?:%3F)?hsCtaTracking
+R	(?:%3F)?mc_(?:eid|cid|tc)
+R	(?:%3F)?ml_subscriber
+R	(?:%3F)?ml_subscriber_hash
+R	(?:%3F)?msclkid
+R	(?:%3F)?oly_anon_id
+R	(?:%3F)?oly_enc_id
+R	(?:%3F)?rb_clickid
+R	(?:%3F)?s_cid
+R	(?:%3F)?vero_conv
+R	(?:%3F)?vero_id
+R	(?:%3F)?wickedid
+R	(?:%3F)?twclid
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?matrix\.org\/_matrix\/
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?(?:cloudflare\.com|prismic\.io|tangerine\.ca|gitlab\.com)
+E	^https?:\/\/myaccount.google(?:\.[a-z]{2,}){1,}
+E	^https?:\/\/accounts.google(?:\.[a-z]{2,}){1,}
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?gcsip\.(?:com|nl)[^?]*\?.*?&?ref_?=.
+E	^https?:\/\/[^/]+/[^/]+/[^/]+\/-\/refs\/switch[^?]*\?.*?&?ref_?=.
+E	^https?:\/\/bugtracker\.[^/]*\/[^?]+\?.*?&?ref_?=[^/?&]*
+E	^https?:\/\/comment-cdn\.9gag\.com\/.*?comment-list.json\?
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?battle\.net\/login
+E	^https?:\/\/blizzard\.com\/oauth2
+E	^https?:\/\/kreditkarten-banking\.lbb\.de
+E	^https?:\/\/www\.tinkoff\.ru
+E	^https?:\/\/www\.cyberport\.de\/adscript\.php
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?tweakers\.net\/ext\/lt\.dsp\?.*?(?:%3F)?&?ref_?=.
+E	^https?:\/\/git(lab)?\.[^/]*\/[^?]+\?.*?&?ref_?=[^/?&]*
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?amazon(?:\.[a-z]{2,}){1,}\/message-us\?
+E	^https?:\/\/authorization\.td\.com
+E	^https?:\/\/support\.steampowered\.com
+E	^https?:\/\/privacy\.vakmedianet\.nl\/.*?ref=
+E	^https?:\/\/sso\.serverplan\.com\/manage2fa\/check\?ref=
+E	^https?:\/\/login\.meijer\.com\/.*?\?ref=
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?facebook\.com\/(?:login_alerts|ajax|should_add_browser)/
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?facebook\.com\/groups\/member_bio\/bio_dialog\/
+E	^https?:\/\/api\.taiga\.io
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?gog\.com\/click\.html
+E	^https?:\/\/login\.progressive\.com
+E	^https?:\/\/www\.sephora\.com\/api\/
+E	^https?:\/\/www\.contestgirl\.com
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?agenciatributaria\.gob\.es
+E	^https?:\/\/login\.ingbank\.pl
+E	^wss?:\/\/(?:[a-z0-9-]+\.)*?zoom\.us
+E	^https?:\/\/api\.bilibili\.com
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?onet\.pl\/[^?]*\?.*?utm_campaign=.
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?stripe\.com\/[^?]+.*?&?referrer=[^/?&]*
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?lichess\.org\/login.*?&?referrer=.*?
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?microsoft\.com\/.*?research\/redirect
+E	^https?:\/\/like.co\/api\/like\/likebutton\/[^?]+.*?&?referrer=[^/?&]*
+E	^https?:\/\/button.like.co\/in\/.*?&?referrer=[^/?&]*
+E	^https?:\/\/www\.mma\.go\.kr
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?github\.com
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?billiger\.de\/.*?mc=
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?youtrack\.cloud
+E	^https?:\/\/cu\.bankid\.com
+E	^https?:\/\/login\.aliexpress\.us
+E	^https?:\/\/ieeexplore\.ieee\.org
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?sendgb\.com\/upload\/?.*?utm_source=
+E	^https?:\/\/firebaseappdistribution\.googleapis\.com\/app-binary-downloads\/projects\/?.*?utm_source=
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?irs\.gov
+P	youtube	^https?:\/\/(?:[a-z0-9-]+\.)*?(youtube\.com|youtu\.be)
+R	feature
+R	gclid
+R	is
+R	kw
+R	si
+R	pp
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?youtube\.com\/signin\?.*?
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?youtube\.com\/redirect?.*?q=([^&]*)
+P	facebook	^https?:\/\/(?:[a-z0-9-]+\.)*?facebook\.com
+R	hc_[a-z_%\[\]0-9]*
+R	[a-z]*ref[a-z]*
+R	__tn__
+R	eid
+R	__(?:xts|cft)__(?:\[|%5B)\d(?:\]|%5D)
+R	comment_tracking
+R	dti
+R	app
+R	video_source
+R	ftentidentifier
+R	pageid
+R	padding
+R	ls_ref
+R	action_history
+R	tracking
+R	referral_code
+R	referral_story_type
+R	eav
+R	sfnsn
+R	idorvanity
+R	wtsid
+R	rdc
+R	rdr
+R	paipv
+R	_nc_x
+R	_rdr
+R	mibextid
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?facebook\.com\/.*?(plugins|ajax)\/
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?facebook\.com\/dialog\/(?:share|send)
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?facebook\.com\/groups\/member_bio\/bio_dialog\/
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?facebook\.com\/photo\.php\?
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?facebook\.com\/privacy\/specific_audience_selector_dialog\/
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?facebook\.com\/photo\/download\/
+D	^https?:\/\/l[a-z]?\.facebook\.com/l\.php\?.*?u=(https?%3A%2F%2F[^&]*)
+P	twitter	^https?:\/\/(?:[a-z0-9-]+\.)*?twitter.com
+R	(?:ref_?)?src
+R	s
+R	cn
+R	ref_url
+R	t
+E	^https?:\/\/twitter.com\/i\/redirect
+P	x	^https?:\/\/(?:[a-z0-9-]+\.)*?x.com
+R	(?:ref_?)?src
+R	s
+R	cn
+R	ref_url
+R	t
+E	^https?:\/\/x.com\/i\/redirect
+P	reddit	^https?:\/\/(?:(?:[a-z0-9-]+\.)*?reddit.com|click\.redditmail\.com\/.*?url=)
+R	%24deep_link
+R	\$deep_link
+R	correlation_id
+R	ref_campaign
+R	ref_source
+R	%243p
+R	rdt
+R	\$3p
+R	%24original_url
+R	\$original_url
+R	_branch_match_id
+R	share_id
+D	^https?:\/\/out\.reddit\.com\/.*?url=([^&]*)
+D	^https?:\/\/click\.redditmail\.com\/.*?url=([^&]*)
+P	netflix	^https?:\/\/(?:[a-z0-9-]+\.)*?netflix.com
+R	trackId
+R	tctx
+R	jb[a-z]*?
+P	techcrunch	^https?:\/\/(?:[a-z0-9-]+\.)*?techcrunch\.com
+R	ncid
+R	sr
+R	sr_share
+R	guccounter
+R	guce_referrer
+R	guce_referrer_sig
+P	bing	^https?:\/\/(?:[a-z0-9-]+\.)*?bing(?:\.[a-z]{2,}){1,}
+R	cvid
+R	sk
+R	sp
+R	sc
+R	qs
+R	qp
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?bing(?:\.[a-z]{2,}){1,}\/WS\/redirect\/
+P	tweakers	^https?:\/\/(?:[a-z0-9-]+\.)*?tweakers\.net
+R	nb
+R	u
+P	twitch	^https?:\/\/(?:[a-z0-9-]+\.)*?twitch\.com
+R	tt_medium
+R	tt_content
+P	vivaldi	^https?:\/\/(?:[a-z0-9-]+\.)*?vivaldi\.com
+R	pk_campaign
+R	pk_kwd
+P	indeed	^https?:\/\/(?:[a-z0-9-]+\.)*?indeed\.com
+R	from
+R	alid
+R	[a-z]*tk
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?indeed\.com\/rc\/clk
+P	hhdotru	^https?:\/\/(?:[a-z0-9-]+\.)*?hh\.ru
+R	vss
+R	t
+R	swnt
+R	grpos
+R	ptl
+R	stl
+R	exp
+R	plim
+P	ebay	^https?:\/\/(?:[a-z0-9-]+\.)*?ebay(?:\.[a-z]{2,}){1,}
+R	_trkparms
+R	_trksid
+R	_from
+R	hash
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?rover\.ebay(?:\.[a-z]{2,}){1,}\/rover.*mpre=([^&]*)
+P	cnet	^https?:\/\/(?:[a-z0-9-]+\.)*?cnet\.com
+R	ftag
+P	imdb.com	^https?:\/\/(?:[a-z0-9-]+\.)*?imdb\.com
+R	ref_
+R	pf_rd_[a-z]*
+P	govdelivery.com	^https?:\/\/(?:[a-z0-9-]+\.)*?govdelivery\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?links\.govdelivery\.com.*\/track\?.*(https?:\/\/.*)
+P	walmart.com	^https?:\/\/(?:[a-z0-9-]+\.)*?walmart\.com
+R	u1
+R	ath[a-z]*
+P	net-parade.it	^https?:\/\/(?:[a-z0-9-]+\.)*?net\-parade\.it
+R	pl
+P	prvnizpravy.cz	^https?:\/\/(?:[a-z0-9-]+\.)*?prvnizpravy\.cz
+R	xid
+P	youku.com	^https?:\/\/(?:[a-z0-9-]+\.)*?youku\.com
+R	tpa
+P	nytimes.com	^https?:\/\/(?:[a-z0-9-]+\.)*?nytimes\.com
+R	smid
+P	tchibo.de	^https?:\/\/(?:[a-z0-9-]+\.)*?tchibo\.de
+R	wbdcd
+P	steampowered	^https?:\/\/(?:[a-z0-9-]+\.)*?steampowered\.com
+R	snr
+P	steamcommunity	^https?:\/\/(?:[a-z0-9-]+\.)*?steamcommunity\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?steamcommunity\.com\/linkfilter\/\?url=([^&]*)
+P	mozaws.net	https?:\/\/outgoing\.prod\.mozaws\.net\/
+D	https?:\/\/[^/]+\/v1\/[0-9a-f]{64}\/(.*)
+P	shutterstock.com	https?:\/\/([a-z0-9-.]*\.)shutterstock\.com
+R	src
+P	mozilla.org	^https?:\/\/(?:[a-z0-9-]+\.)*?mozilla\.org
+R	src
+R	platform
+R	redirect_source
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?mozilla.org\/api
+P	readdc.com	^https?:\/\/(?:[a-z0-9-]+\.)*?readdc\.com
+R	ref
+P	dailycodingproblem.com	^https?:\/\/(?:[a-z0-9-]+\.)*?dailycodingproblem\.com
+R	email
+P	github.com	^https?:\/\/(?:[a-z0-9-]+\.)*?github\.com
+R	email_token
+R	email_source
+P	deviantart.com	^https?:\/\/(?:[a-z0-9-]+\.)*?deviantart\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?deviantart\.com\/.*?\/outgoing\?(.*)
+P	site2.com	^https?:\/\/(?:[a-z0-9-]+\.)*?site2\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?site2\.com.*?\?.*=(.*)
+P	site.com	^https?:\/\/(?:[a-z0-9-]+\.)*?site\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?site\.com.*?\?to=([^&]*)
+P	site3.com	^https?:\/\/(?:[a-z0-9-]+\.)*?site3\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?site3\.com.*?\?r=([^&]*)
+P	aliexpress	^https?:\/\/(?:[a-z0-9-]+\.)*?aliexpress(?:\.[a-z]{2,}){1,}
+R	ws_ab_test
+R	btsid
+R	algo_expid
+R	algo_pvid
+R	gps-id
+R	scm[_a-z-]*
+R	cv
+R	af
+R	mall_affr
+R	sk
+R	dp
+R	terminal_id
+R	aff_request_id
+P	mozillazine.org	^https?:\/\/(?:[a-z0-9-]+\.)*?mozillazine\.org
+R	sid
+P	9gag.com	^https?:\/\/(?:[a-z0-9-]+\.)*?9gag\.com
+R	ref
+E	^https?:\/\/comment-cdn\.9gag\.com\/.*?comment-list.json\?
+P	linksynergy.com	^https?:\/\/(?:[a-z0-9-]+\.)*?linksynergy\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?linksynergy\.com\/.*?murl=([^&]*)
+P	giphy.com	^https?:\/\/(?:[a-z0-9-]+\.)*?giphy\.com
+R	ref
+P	gate.sc	^https?:\/\/(?:[a-z0-9-]+\.)*?gate\.sc
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?gate\.sc\/.*?url=([^&]*)
+P	vk.com	^https?:\/\/vk\.com
+D	^https?:\/\/vk\.com\/away\.php\?to=([^&]*)
+P	woot.com	^https?:\/\/(?:[a-z0-9-]+\.)*?woot\.com
+R	ref_?
+P	vitamix.com	^https?:\/\/(?:[a-z0-9-]+\.)*?vitamix\.com
+R	_requestid
+R	cid
+R	dl
+R	di
+R	sd
+R	bi
+P	curseforge.com	^https?:\/\/(?:[a-z0-9-]+\.)*?curseforge\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?curseforge\.com\/linkout\?remoteUrl=([^&]*)
+P	messenger.com	^https?:\/\/(?:[a-z0-9-]+\.)*?messenger\.com
+D	^https?:\/\/l\.messenger\.com\/l\.php\?u=([^&]*)
+P	nypost.com	^https?:\/\/(?:[a-z0-9-]+\.)*?nypost\.com
+R	__twitter_impression
+P	ozon.ru	^https?:\/\/(?:[a-z0-9-]+\.)*?ozon\.ru
+R	partner
+P	norml.org	^https?:\/\/(?:[a-z0-9-]+\.)*?norml\.org
+R	link_id
+R	can_id
+R	source
+R	email_referrer
+R	email_subject
+P	LinkedIn	^https?:\/\/(?:[a-z0-9-]+\.)*?linkedin\.com
+R	refId
+R	trk
+R	li[a-z]{2}
+R	trackingId
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?linkedin\.com\/flagship-web\/jobs\/search-results\/
+D	^https?:\/\/(?:[a-z0-9.-]*\.)?linkedin\.com\/(?:redir\/redirect|safety\/go)\/?\?(?:url=|[^#]*?&url=)(https?(?::|%3[Aa])(?:\/|%2[Ff]){2}[^&#]+)
+P	LinkedIn Learning	^https?:\/\/(?:[a-z0-9-]+\.)*?linkedin\.com\/learning
+R	u
+P	smartredirect.de	^https?:\/\/(?:[a-z0-9-]+\.)*?smartredirect\.de
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?smartredirect\.de.*?url=([^&]*)
+P	SPIEGEL ONLINE	^https?:\/\/(?:[a-z0-9-]+\.)*?spiegel\.de
+R	b
+P	rutracker.org	^https?:\/\/(?:[a-z0-9-]+\.)*?rutracker\.org
+D	.*url=([^&]*)
+P	instagram	^https?:\/\/(?:[a-z0-9-]+\.)*?instagram\.com
+R	igshid
+R	igsh
+D	.*u=([^&]*)
+P	imgsrc.ru	^https?:\/\/(?:[a-z0-9-]+\.)*?imgsrc\.ru
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?dlp\.imgsrc\.ru\/go\/\d+\/\d+\/\d+\/([^&]*)
+P	boredpanda.com	^https?:\/\/(?:[a-z0-9-]+\.)*?boredpanda\.com
+R	h
+P	awstrack.me	^https?:\/\/(?:[a-z0-9-]+\.)*?awstrack\.me
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?awstrack\.me\/.*\/(https?.*?)\/
+P	exactag.com	^https?:\/\/(?:[a-z0-9-]+\.)*?exactag\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?exactag\.com.*url=([^&]*)
+P	bahn.de	^https?:\/\/(?:[a-z0-9-]+\.)*?bahn\.de
+R	dbkanal_[0-9]{3}
+P	disq.us	^https?:\/\/(?:[a-z0-9-]+\.)*?disq\.us
+R	cuid
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?disq\.us\/.*?url=([^&]*)%3A
+P	anonym.to	^https?:\/\/(?:[a-z0-9-]+\.)*?anonym\.to
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?anonym\.to.*\?([^&]*)
+P	moosejaw.com	^https?:\/\/(?:[a-z0-9-]+\.)*?moosejaw\.com
+R	cm_lm
+R	cm_mmc
+R	webUserId
+R	spMailingID
+R	spUserID
+R	spJobID
+R	spReportId
+P	80000hours.org	^https?:\/\/(?:[a-z0-9-]+\.)*?80000hours\.org
+R	int_campaign
+P	spotify.com	^https?:\/\/(?:[a-z0-9-]+\.)*?spotify\.com
+R	si
+P	yandex	^https?:\/\/(?:[a-z0-9-]+\.)*?(?:yandex(?:\.[a-z]{2,}){1,}|ya\.ru)
+R	lr
+R	redircnt
+P	healio.com	^https?:\/\/(?:[a-z0-9-]+\.)*?healio\.com
+R	ecp
+R	m_bt
+P	zoho.com	^https?:\/\/(?:[a-z0-9-]+\.)*?zoho\.com
+R	iref
+P	snapchat.com	^https?:\/\/(?:[a-z0-9-]+\.)*?snapchat\.com
+R	sc_referrer
+R	sc_ua
+P	medium.com	^https?:\/\/(?:[a-z0-9-]+\.)*?medium\.com
+R	source
+P	swp.de	^https?:\/\/(?:[a-z0-9-]+\.)*?swp\.de
+R	source
+P	wps.com	^https?:\/\/(?:[a-z0-9-]+\.)*?wps\.com
+R	from
+P	accounts.firefox.com	^https?:\/\/(?:accounts\.)?firefox\.com
+R	entrypoint
+R	form_type
+P	support.mozilla.org	^https?:\/\/(?:support\.)?mozilla\.org
+R	as
+P	ClearURLsTest	^https?:\/\/kevinroebert\.gitlab\.io\/ClearUrls\/void\/index\.html
+R	test
+D	^https?:\/\/kevinroebert\.gitlab\.io\/ClearUrls\/void\/index\.html\?url=([^&]*)
+P	ClearURLsTest2	^https?:\/\/test\.clearurls\.xyz\/void\/index\.html
+R	test
+D	^https?:\/\/test\.clearurls\.xyz\/void\/index\.html\?url=([^&]*)
+P	diepresse.com	^https?:\/\/(?:[a-z0-9-]+\.)*?diepresse\.com
+R	from
+R	xtor
+R	xt_at
+P	newsletter.lidl.com	^https?:\/\/newsletter\.lidl(?:\.[a-z]{2,}){1,}
+R	x
+P	allegro.pl	^https?:\/\/(?:[a-z0-9-]+\.)*?allegro\.pl
+R	reco_id
+R	sid
+P	backcountry.com	^https?:\/\/(?:[a-z0-9-]+\.)*?backcountry\.com
+R	CMP_SKU
+R	MER
+R	mr:trackingCode
+R	mr:device
+R	mr:adType
+R	iv_
+R	CMP_ID
+R	k_clickid
+R	rmatt
+R	INT_ID
+R	ti
+R	fl
+P	meetup.com	^https?:\/\/(?:[a-z0-9-]+\.)*?meetup\.com
+R	rv
+R	_xtd
+P	apple.com	^https?:\/\/(?:[a-z0-9-]+\.)*?apple\.com
+R	app
+R	ign-itsc[a-z]+
+P	alabout.com	^https?:\/\/(?:[a-z0-9-]+\.)*?alabout\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?alabout\.com.*url=([^&]*)
+P	newyorker.com	^https?:\/\/(?:[a-z0-9-]+\.)*?newyorker\.com
+R	source
+R	bxid
+R	cndid
+R	esrc
+R	mbid
+P	gog.com	^https?:\/\/(?:[a-z0-9-]+\.)*?gog\.com
+R	track_click
+R	link_id
+P	tradedoubler.com	^https?:\/\/(?:[a-z0-9-]+\.)*?tradedoubler\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?tradedoubler\.com.*(?:url|_td_deeplink)=([^&]*)
+P	theguardian.com	^https?:\/\/(?:[a-z0-9-]+\.)*?theguardian\.com
+R	CMP
+P	srvtrck.com	^https?:\/\/(?:[a-z0-9-]+\.)*?srvtrck\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?srvtrck\.com.*url=([^&]*)
+P	mysku.ru	^https?:\/\/mysku\.ru
+D	^https?:\/\/mysku\.ru.*r=([^&]*)
+P	admitad.com	^https?:\/\/(?:[a-z0-9-]+\.)*?admitad\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?admitad\.com.*ulp=([^&]*)
+P	taobao.com	^https?:\/\/(?:[a-z0-9-]+\.)*?taobao\.com
+R	price
+R	sourceType
+R	suid
+R	ut_sk
+R	un
+R	share_crt_v
+R	sp_tk
+R	cpp
+R	shareurl
+R	short_name
+R	app
+R	scm[_a-z-]*
+R	pvid
+R	algo_expid
+R	algo_pvid
+R	ns
+R	abbucket
+R	ali_refid
+R	ali_trackid
+R	acm
+R	utparam
+R	pos
+R	abtest
+R	trackInfo
+R	utkn
+R	scene
+R	mytmenu
+R	turing_bucket
+R	lygClk
+R	impid
+R	bftTag
+R	bftRwd
+R	spm
+R	_u
+P	tmall.com	^https?:\/\/(?:[a-z0-9-]+\.)*?tmall\.com
+R	price
+R	sourceType
+R	suid
+R	ut_sk
+R	un
+R	share_crt_v
+R	sp_tk
+R	cpp
+R	shareurl
+R	short_name
+R	app
+R	scm[_a-z-]*
+R	pvid
+R	algo_expid
+R	algo_pvid
+R	ns
+R	abbucket
+R	ali_refid
+R	ali_trackid
+R	acm
+R	utparam
+R	pos
+R	abtest
+R	trackInfo
+R	user_number_id
+R	utkn
+R	scene
+R	mytmenu
+R	turing_bucket
+R	lygClk
+R	impid
+R	bftTag
+R	bftRwd
+R	activity_id
+P	tb.cn	^https?:\/\/(?:[a-z0-9-]+\.)*?tb\.cn
+R	sm
+P	bilibili.com	^https?:\/\/(?:[a-z0-9-]+\.)*?bilibili\.com
+R	callback
+R	spm_id_from
+R	from_source
+R	from
+R	seid
+R	mid
+R	share_source
+R	msource
+R	refer_from
+R	share_from
+R	share_medium
+R	share_source
+R	share_plat
+R	share_tag
+R	share_session_id
+R	timestamp
+R	unique_k
+R	vd_source
+R	plat_id
+R	buvid
+R	is_story_h5
+R	up_id
+E	^https?:\/\/api\.bilibili\.com
+E	^https?:\/\/space\.bilibili\.com
+P	space.bilibili.com	^https?:\/\/space\.bilibili\.com
+R	spm_id_from
+P	m.bilibili.com	^https?:\/\/m\.bilibili\.com
+R	bbid
+R	ts
+P	live.bilibili.com	^https?:\/\/live\.bilibili\.com
+R	visit_id
+R	session_id
+R	broadcast_type
+R	is_room_feed
+P	marketscreener.com	^https?:\/\/(?:[a-z0-9-]+\.)*?marketscreener\.com
+R	type_recherche
+R	mots
+R	noredirect
+R	RewriteLast
+R	lien
+R	aComposeInputSearch
+R	type_recherche_forum
+R	add_mots
+R	countview
+E	^https?:\/\/(?:[a-z0-9-]+\.)*?marketscreener\.com\/search\/\?
+P	marketscreener.com search	^https?:\/\/(?:[a-z0-9-]+\.)*?marketscreener\.com\/search\/\?
+R	type_recherche
+R	noredirect
+R	RewriteLast
+R	lien
+R	aComposeInputSearch
+R	type_recherche_forum
+R	countview
+P	bestbuy.com	^https?:\/\/(?:[a-z0-9-]+\.)*?bestbuy\.com
+R	irclickid
+R	irgwc
+R	loc
+R	acampID
+R	mpid
+R	intl
+P	digidip.net	^https?:\/\/(?:[a-z0-9-]+\.)*?digidip\.net
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?digidip\.net.*url=([^&]*)
+P	tiktok.com	^https?:\/\/(?:[a-z0-9-]+\.)*?tiktok\.com
+R	u_code
+R	preview_pb
+R	_d
+R	_t
+R	_r
+R	timestamp
+R	user_id
+R	share_app_name
+R	share_iid
+R	source
+P	xiaohongshu.com	^https?:\/\/(?:[a-z0-9-]+\.)*?xiaohongshu\.com
+R	xhsshare
+R	author_share
+R	type
+R	xsec_source
+R	share_from_user_hidden
+R	app_version
+R	ignoreEngage
+R	app_platform
+R	apptime
+R	appuid
+R	shareRedId
+R	share_id
+R	exSource
+R	verifyUuid
+R	verifyType
+R	verifyBiz
+E	^https?:\/\/edith\.xiaohongshu\.com\/api\/sns\/web\/v1\/user\/hover_card
+P	autoplus.fr	^https?:\/\/(?:[a-z0-9-]+\.)*?autoplus\.fr
+R	idprob
+R	hash
+R	sending_id
+R	site_id
+R	dr_tracker
+P	bigfishgames.com	^https?:\/\/(?:[a-z0-9-]+\.)*?bigfishgames\.com
+R	pc
+R	npc
+R	npv[0-9]+
+R	npi
+W	\?pc$
+P	dpbolvw.net	^https?:\/\/(?:[a-z0-9-]+\.)*?dpbolvw\.net
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?dpbolvw\.net.*url=([^&]*)
+P	humblebundle.com	^https?:\/\/(?:[a-z0-9-]+\.)*?humblebundle\.com
+P	cafepedagogique.net	^https?:\/\/(?:[a-z0-9-]+\.)*?cafepedagogique\.net
+R	actId
+R	actCampaignType
+R	actSource
+P	bloculus.com	^https?:\/\/(?:[a-z0-9-]+\.)*?bloculus\.com
+R	tl_[a-z_]+
+P	mailpanion.com	^https?:\/\/(?:[a-z0-9-]+\.)*?mailpanion\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?mailpanion\.com.*destination=([^&]*)
+P	signtr.website	^https?:\/\/(?:[a-z0-9-]+\.)*?signtr\.website
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?signtr\.website.*redirect=([^&]*)
+P	mailtrack.io	^https?:\/\/(?:[a-z0-9-]+\.)*?mailtrack\.io
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?mailtrack\.io.*url=([^&]*)
+P	zillow.com	^https?:\/\/(?:[a-z0-9-]+\.)*?zillow\.com
+R	rtoken
+P	realtor.com	^https?:\/\/(?:[a-z0-9-]+\.)*?realtor\.com
+R	ex
+R	identityID
+R	MID
+R	RID
+P	redfin.com	^https?:\/\/(?:[a-z0-9-]+\.)*?redfin\.com
+R	riftinfo
+P	epicgames.com	^https?:\/\/(?:[a-z0-9-]+\.)*?epicgames\.com
+R	epic_affiliate
+R	epic_gameId
+P	onet.pl	^https?:\/\/(?:[a-z0-9-]+\.)*?onet\.pl
+R	srcc
+R	utm_v
+R	utm_medium
+R	utm_source
+P	allrecipes.com	^https?:\/\/(?:[a-z0-9-]+\.)*?allrecipes\.com
+R	internalSource
+R	referringId
+R	referringContentType
+R	clickId
+P	europe1.fr	^https?:\/\/(?:[a-z0-9-]+\.)*?europe1\.fr
+R	xtor
+P	effiliation.com	^https?:\/\/(?:[a-z0-9-]+\.)*?effiliation\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?effiliation\.com.*url=([^&]*)
+P	argos.co.uk	^https?:\/\/(?:[a-z0-9-]+\.)*?argos\.co\.uk
+R	istCompanyId
+R	istFeedId
+R	istItemId
+R	istBid
+R	clickOrigin
+P	hlserve.com	^https?:\/\/(?:[a-z0-9-]+\.)*?hlserve\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?hlserve\.com.*dest=([^&]*)
+P	thunderbird.net	^https?:\/\/(?:[a-z0-9-]+\.)*?thunderbird\.net
+R	src
+P	cnbc.com	^https?:\/\/(?:[a-z0-9-]+\.)*?cnbc\.com
+R	__source
+P	roblox.com	^https?:\/\/(?:[a-z0-9-]+\.)*?roblox\.com
+R	refPageId
+P	cell.com	^https?:\/\/(?:[a-z0-9-]+\.)*?cell\.com
+R	_returnURL
+P	academic.oup.com	^https?:\/\/academic\.oup\.com
+R	redirectedFrom
+P	flexlinkspro.com	^https?:\/\/(?:[a-z0-9-]+\.)*?flexlinkspro\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?flexlinkspro\.com.*url=([^&]*)
+P	agata88.com	^https?:\/\/(?:[a-z0-9-]+\.)*?agata88\.com
+R	source
+P	hs.fi	^https?:\/\/(?:[a-z0-9-]+\.)*?hs\.fi
+R	share
+P	yle.fi	^https?:\/\/(?:[a-z0-9-]+\.)*?yle\.fi
+R	origin
+P	ccbill.com	^https?:\/\/refer\.ccbill\.com
+D	^https?:\/\/refer\.ccbill\.com.*HTML=([^&]*)
+P	flipkart	^https?:\/\/(?:[a-z0-9-]+\.)*?flipkart\.com
+R	otracker.?
+R	ssid
+R	[cilp]id
+R	marketplace
+R	store
+R	srno
+R	store
+R	ppn
+R	ppt
+R	fm
+R	collection-tab-name
+R	sattr\[\]
+R	p\[\]
+R	st
+R	qH
+R	hpid
+R	ctx
+R	nnc
+P	idealo.de	^https?:\/\/(?:[a-z0-9-]+\.)*?idealo\.de
+R	sid
+R	src
+R	siteId
+R	lcb
+R	leadOutUrl
+R	offerListId
+R	osId
+R	cancelUrl
+R	disc
+P	idealo-partner.com	^https?:\/\/(?:[a-z0-9-]+\.)*?idealo-partner\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?idealo-partner\.com.*trg=([^&]*)
+P	teletrader.com	^https?:\/\/(?:[a-z0-9-]+\.)*?teletrader\.com
+R	internal
+P	webgains.com	^https?:\/\/(?:[a-z0-9-]+\.)*?webgains\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?webgains\.com.*wgtarget=([^&]*)
+P	deeplearning.ai	^https?:\/\/(?:[a-z0-9-]+\.)*?deeplearning\.ai
+R	ecid
+R	_hsmi
+R	_hsenc
+P	getpocket.com	^https?:\/\/(?:[a-z0-9-]+\.)*?getpocket\.com
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?getpocket\.com.*url=([^&]*)
+P	gamespot.com	^https?:\/\/(?:[a-z0-9-]+\.)*?gamespot\.com
+R	PostType
+R	ServiceType
+R	ftag
+R	UniqueID
+R	TheTime
+P	tokopedia.com	^https?:\/\/(?:[a-z0-9-]+\.)*?tokopedia\.com
+R	src
+R	trkid
+R	whid
+D	^https?:\/\/(?:[a-z0-9-]+\.)*?tokopedia\.com\/promo.*r=([^&]*)
+P	wkorea.com	^https?:\/\/(?:[a-z0-9-]+\.)*?wkorea\.com
+R	ddw
+R	ds_ch
+P	eonline.com	^https?:\/\/(?:[a-z0-9-]+\.)*?eonline\.com
+R	source
+R	medium
+R	content
+P	reuters.com	^https?:\/\/(?:[a-z0-9-]+\.)*?reuters\.com
+R	taid
+P	app.adjust.com	^https?:\/\/app\.adjust\.com
+D	^https?:\/\/app\.adjust\.com.*redirect=([^&]*)
+P	change.org	^https?:\/\/(?:[a-z0-9-]+\.)*?change\.org
+R	source_location
+R	psf_variant
+R	share_intent
+P	ceneo.pl	^https?:\/\/(?:[a-z0-9-]+\.)*?ceneo\.pl
+R	tag
+P	wired.com	^https?:\/\/(?:[a-z0-9-]+\.)*?wired\.com
+R	intcid
+P	alibaba cloud arms	^https?:\/\/arms-retcode\.aliyuncs\.com
+R	pid
+R	uid
+R	tag
+R	release
+R	environment
+R	sample
+R	behavior
+R	enableSPA
+R	enableLinkTrace
+R	page
+R	begin
+R	c2
+R	c3
+R	success
+R	code
+R	msg
+R	api
+R	traceId
+R	pv_id
+R	flag
+R	sr
+R	vp
+R	ct
+R	_v
+R	sampling
+R	dl
+R	post_res
+P	nikkei	^https?://(?:[a-z0-9-]+\.)*?nikkei\.co(?:m|\.jp)
+R	adid
+R	i_cid
+R	n_cid
+R	waad
+P	weibo	^https?:\/\/(?:[a-z0-9-]+\.)*?weibo\.(cn|com)
+R	weibo_id
+R	dt_dapp
+P	fiverr.com	^https?:\/\/(?:[a-z0-9-]+\.)*?fiverr\.com
+R	context_referrer
+R	source
+R	ref_ctx_id
+R	funnel
+P	etsy.com	^https?:\/\/(?:[a-z0-9-]+\.)*?etsy\.com
+R	click_key
+R	click_sum
+R	organic_search_click
+P	magento.com	^https?:\/\/(?:[a-z0-9-]+\.)*?magento\.com
+R	itm_campaign
+R	itm_medium
+R	itm_source
+R	itm_term
+P	novinky.cz	^https?:\/\/(?:[a-z0-9-]+\.)*?novinky\.cz
+R	dop_ab_variant
+R	dop_source_zone_name
+R	dop_req_id
+R	dop_id
+R	source
+R	seq_no
+P	aktualne.cz	^https?:\/\/(?:[a-z0-9-]+\.)*?aktualne\.cz
+R	dop_ab_variant
+R	dop_source_zone_name
+R	dop_req_id
+R	dop_id
+P	seznamzpravy.cz	^https?:\/\/(?:[a-z0-9-]+\.)*?seznamzpravy\.cz
+R	dop_ab_variant
+R	dop_source_zone_name
+R	dop_req_id
+R	dop_id
+R	source
+R	seq_no
+P	billiger.de	^https?:\/\/(?:[a-z0-9-]+\.)*?billiger\.de
+R	log
+R	p
+P	respekt.cz	^https?:\/\/(?:[a-z0-9-]+\.)*?respekt\.cz
+R	sznclid
+R	dop_ab_variant
+R	dop_source_zone_name
+R	dop_req_id
+R	dop_id
+P	faei.cz	^https?:\/\/(?:[a-z0-9-]+\.)*?faei\.cz
+R	sznclid
+R	dop_ab_variant
+R	dop_source_zone_name
+R	dop_req_id
+R	dop_id
+P	iprima.cz	^https?:\/\/(?:[a-z0-9-]+\.)*?iprima\.cz
+R	sznclid
+R	dop_ab_variant
+R	dop_source_zone_name
+R	dop_req_id
+R	dop_id
+P	nova.cz	^https?:\/\/(?:[a-z0-9-]+\.)*?nova\.cz
+R	sznclid
+R	dop_ab_variant
+R	dop_source_zone_name
+R	dop_req_id
+R	dop_id
+P	duckduckgo	^https?:\/\/(?:[a-z0-9-]+\.)*?duckduckgo\.com
+D	^https?:\/\/duckduckgo\.com\/l\/.*?uddg=([^&]+)
+P	mercadolibre	^https?:\/\/(?:[a-z0-9-]+\.)*?mercadoli[bv]re\.com
+R	DEAL_ID
+R	L
+R	S
+R	T
+R	V
+R	pdp_filters
+R	position
+R	search_layout
+R	tracking_id
+R	type
+R	c_[_a-zA-Z]+
+R	me\.[_a-zA-Z]+
+R	reco_[_a-zA-Z]+
+R	ad_click_id
+P	quizlet	^https?:\/\/(?:[a-z0-9-]+\.)*?quizlet\.com
+R	funnelUUID
+P	bbc	^https?:\/\/(?:[a-z0-9-]+\.)*?bbc\.com
+R	xtor
+R	at_[a-z_]+
+P	airbnb	^https?:\/\/(?:[a-z0-9-]+\.)*?airbnb\.(com|ae|ca|co\.in|co\.nz|co\.uk|co\.za|com\.au|com\.mt|com\.sg|de|gy|ie)
+R	federated_search_id
+R	search_type
+R	source
+R	source_impression_id
+P	partner-ads.com	^https?:\/\/(?:[a-z0-9-]+\.)*?partner-ads\.com
+D	^https?:\/\/.*?partner-ads\.com\/.*?htmlurl=([^&]+)
+P	kahoot.it	^https?://(?:[a-z0-9-]+\.)*?kahoot\.it
+R	refer_method
+P	href.li	^https?:\/\/(?:[a-z0-9-]+\.)*?href\.li
+D	^https?:\/\/href\.li\/\?(http.+)
+P	adform.net	^https?:\/\/(?:[a-z0-9-]+\.)*?adform\.net
+D	^https?:\/\/track\.adform\.net\/C\/.*?ckurl=([^&]+)
+P	artefact.com	^https?:\/\/(?:[a-z0-9-]+\.)*?artefact\.com
+D	^https?:\/\/.*?artefact\.com\/trck\/.*?deeplinkurl=([^&]+)
+P	awin1.com	^https?:\/\/(?:[a-z0-9-]+\.)*?awin1\.com
+D	^https?:\/\/.*?awin1\.com\/.*?ued=([^&]+)
+P	telekom.de	^https?:\/\/(?:[a-z0-9-]+\.)*?telekom\.de
+D	^https?:\/\/aaa\.telekom\.de\/trck\/.*?deeplinkurl=([^&]+)
+P	cc.loginfra.com	^https?:\/\/(?:[a-z0-9-]+\.)*?loginfra\.com
+D	^https?:\/\/cc\.loginfra\.com\/.*?u=([^&]+)
+P	t.umblr.com	^https?:\/\/(?:[a-z0-9-]+\.)*?umblr\.com
+D	^https?:\/\/t\.umblr\.com\/redirect\?z=([^&]+)
+P	goodreads.com	^https?:\/\/(?:[a-z0-9-]+\.)*?goodreads\.com
+R	from_search
+R	from_srp
+R	qid
+R	rank
+R	ac
+P	sohu	^https?:\/\/(?:[a-z0-9-]+\.)*?sohu\.com
+R	pvid
+R	scm
+P	shopee	^https?:\/\/(?:[a-z0-9-]+\.)*?shopee\.(com|co\.th|tw)
+R	publish_id
+R	sp_atk
+R	xptdk
+P	lazada	^https?:\/\/(?:[a-z0-9-]+\.)*?lazada\.(com|co\.th|co\.id|com\.my|com\.ph|sg|vn)
+R	clickTrackInfo
+R	abid
+R	pvid
+R	ad_src
+R	spm
+R	src
+R	from
+R	scm
+R	pa
+R	pid_pvid
+R	did
+R	mp
+R	cid
+R	impsrc
+R	pos
+P	pantip.com	^https?:\/\/(?:[a-z0-9-]+\.)*?pantip\.com
+W	#lead.*
+P	skimresources.com	^https?:\/\/(?:[a-z0-9-]+\.)*?skimresources\.com
+D	^https?:\/\/go\.skimresources\.com\/.*?url=([^&]+)
+P	office-partner.de	^https?:\/\/(?:[a-z0-9-]+\.)*?office-partner\.de
+R	sPartner
+R	campaign
+P	mozgcp.net	^https?:\/\/(?:[a-z0-9-]+\.)*?mozgcp\.net
+D	^https?:\/\/prod\.outgoing\.prod\.webservices\.mozgcp\.net\/v1\/.+?\/([^&]+)
+P	thetimes.co.uk	^https?:\/\/(?:[a-z0-9-]+\.)*?thetimes\.co\.uk
+R	shareToken
+P	metro.co.uk	^https?:\/\/(?:[a-z0-9-]+\.)*?metro\.co\.uk
+R	ito
+P	forbes.com	^https?:\/\/(?:[a-z0-9-]+\.)*?forbes\.com
+R	sh
+P	viglink.com	^https?:\/\/(?:[a-z0-9-]+\.)*?viglink\.com
+D	^https?:\/\/redirect\.viglink\.com\/.*?u=([^&]+)
+P	nordwolle.com	^https?:\/\/(?:[a-z0-9-]+\.)*?nordwolle\.com
+R	_sc
+R	_sid
+R	_ss
