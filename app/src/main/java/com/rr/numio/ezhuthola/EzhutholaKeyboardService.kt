@@ -1231,9 +1231,20 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
         if (text.isEmpty()) return null
         // "Clean copied links": youtu.be/abc?si=… becomes youtu.be/abc in the chip and history.
         val cleaner = linkCleaner
-        return if (cleaner != null && prefs.getBoolean(KeyboardSettings.CLEAN_LINKS, true)) {
-            runCatching { cleaner.cleanText(text) }.getOrDefault(text)
-        } else text
+        if (cleaner == null || !prefs.getBoolean(KeyboardSettings.CLEAN_LINKS, true)) return text
+        val clean = runCatching { cleaner.cleanText(text) }.getOrDefault(text)
+        if (clean != text && prefs.getBoolean(KeyboardSettings.CLEAN_CLIPBOARD, true)) putCleanOnClipboard(clean)
+        return clean
+    }
+
+    /**
+     * "Also clean the phone's clipboard": the clean link replaces the copied one, so the phone's
+     * own long-press Paste gives it too. Only when something was taken out; passwords and OTPs
+     * never get here. Copying it fires our listener again, but by then the link is clean, so
+     * nothing changes and it stops there.
+     */
+    private fun putCleanOnClipboard(clean: String) {
+        runCatching { clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Link", clean)) }
     }
 
     /** 4 to 8 digits, maybe split by a space or dash: "482913", "482 913", "4829-13". */

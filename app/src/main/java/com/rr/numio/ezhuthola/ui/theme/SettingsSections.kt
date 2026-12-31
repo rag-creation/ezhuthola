@@ -86,6 +86,7 @@ fun KeyboardSettingsSections(refreshKey: Int = 0, onOpenWords: () -> Unit, onOpe
     var autoCaps by remember { mutableStateOf(prefs.getBoolean(KeyboardSettings.AUTO_CAPS, true)) }
     var fontStyles by remember { mutableStateOf(prefs.getBoolean(KeyboardSettings.FONT_STYLES, true)) }
     var cleanLinks by remember { mutableStateOf(prefs.getBoolean(KeyboardSettings.CLEAN_LINKS, true)) }
+    var cleanClipboard by remember { mutableStateOf(prefs.getBoolean(KeyboardSettings.CLEAN_CLIPBOARD, true)) }
     var nextWord by remember { mutableStateOf(prefs.getBoolean(KeyboardSettings.NEXT_WORD, true)) }
     var nextForgotten by remember { mutableStateOf(false) }
     var keyHeight by remember {
@@ -162,8 +163,14 @@ fun KeyboardSettingsSections(refreshKey: Int = 0, onOpenWords: () -> Unit, onOpe
             fontStyles = it; prefs.edit().putBoolean(KeyboardSettings.FONT_STYLES, it).apply()
         }
         Divider()
-        ToggleRow("Clean copied links", "Removes tracking like ?si= and utm_ from links you paste with Ezhuthola", cleanLinks) {
+        ToggleRow("Clean copied links", "Removes tracking like ?si= and utm_ from links you copy", cleanLinks) {
             cleanLinks = it; prefs.edit().putBoolean(KeyboardSettings.CLEAN_LINKS, it).apply()
+        }
+        if (cleanLinks) {
+            Divider()
+            ToggleRow("Also clean the phone's clipboard", "So the phone's own Paste gives the clean link too", cleanClipboard) {
+                cleanClipboard = it; prefs.edit().putBoolean(KeyboardSettings.CLEAN_CLIPBOARD, it).apply()
+            }
         }
         Divider()
         ToggleRow("Next word", "After a space, the words you usually type next. Learned only on this phone", nextWord) {
