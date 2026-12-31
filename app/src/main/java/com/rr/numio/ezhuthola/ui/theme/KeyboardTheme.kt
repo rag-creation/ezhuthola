@@ -139,6 +139,7 @@ object KeyboardSettings {
     const val AUTO_CAPS = "auto_caps"            // capital letter at the start and after . ! ? (on)
     const val ML_SHORTCUTS = "ml_shortcuts"      // Your dictionary: "word<TAB>manglish" (see Shortcuts)
     const val FONT_STYLES = "font_styles"        // font styles button in the top strip
+    const val CLEAN_LINKS = "clean_links"        // take tracking out of copied links (on)
     const val NEXT_WORD = "next_word"            // next-word suggestions after a space (on)
     const val CLEAR_NEXT_WORDS = "clear_next_words" // set by settings: keyboard forgets learned pairs
     const val RECENT_EMOJI = "recent_emoji"      // emojis in that row, newest first, one per line
