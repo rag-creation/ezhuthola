@@ -1,0 +1,7 @@
+# Ezhuthola's own link rules (GPL-3.0, part of Ezhuthola), used after the ClearURLs rules.
+# Same format as clearurls_rules.txt (see tools/make_clearurls.py).
+#
+# Instagram keeps adding new tracking fields (igsh, igshid, then new names), so instead of
+# chasing them: on Instagram links every field goes except img_index (which photo of a post).
+P	ezhuthola-instagram	^https?:\/\/(?:[a-z0-9-]+\.)*?instagram\.com
+R	(?!img_index$).*

@@ -6,7 +6,8 @@ import kotlin.test.assertEquals
 class LinkCleanerTest {
 
     private val cleaner = LinkCleaner.fromRules(
-        javaClass.getResource("/clearurls_rules.txt")!!.readText().lineSequence()
+        javaClass.getResource("/clearurls_rules.txt")!!.readText().lineSequence() +
+            javaClass.getResource("/ezhuthola_link_rules.txt")!!.readText().lineSequence()
     )
 
     private fun clean(s: String) = cleaner.cleanText(s)
@@ -24,6 +25,17 @@ class LinkCleanerTest {
         )
         assertEquals("https://www.facebook.com/share/p/abc/", clean("https://www.facebook.com/share/p/abc/?mibextid=WC7FNe"))
         assertEquals("https://x.com/user/status/123", clean("https://x.com/user/status/123?s=46"))
+    }
+
+    @Test fun instagramNewTrackingFieldsGoToo() {
+        assertEquals(
+            "https://www.instagram.com/reel/Dhnp_7RqU8B/",
+            clean("https://www.instagram.com/reel/Dhnp_7RqU8B/?cnvx=abc123NXQx"),
+        )
+        assertEquals(
+            "https://www.instagram.com/p/Cxyz/?img_index=2",
+            clean("https://www.instagram.com/p/Cxyz/?img_index=2&igsh=MWx4&someNewThing=1"),
+        )
     }
 
     @Test fun trackingFieldsGoRealOnesStay() {

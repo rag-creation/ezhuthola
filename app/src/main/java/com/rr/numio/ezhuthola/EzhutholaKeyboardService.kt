@@ -285,7 +285,10 @@ class EzhutholaKeyboardService : InputMethodService(), LifecycleOwner, SavedStat
             val used = readUserWords(LearnedWords.USED_FILE)
             val missing = LearnedWords.read(this, LearnedWords.MISSING_FILE, LearnedWords.MISSING_MAX)
             linkCleaner = runCatching {
-                assets.open("clearurls_rules.txt").bufferedReader().useLines { LinkCleaner.fromRules(it.toList().asSequence()) }
+                // ClearURLs' rules, then Ezhuthola's own (Instagram's ever-changing tracking fields).
+                val clearUrls = assets.open("clearurls_rules.txt").bufferedReader().use { it.readLines() }
+                val ours = assets.open("ezhuthola_link_rules.txt").bufferedReader().use { it.readLines() }
+                LinkCleaner.fromRules((clearUrls + ours).asSequence())
             }.getOrNull()
             nextWords = File(filesDir, NEXT_WORDS_FILE).let { f ->
                 if (f.exists()) NextWords.fromTsv(f.readText()) else NextWords()
